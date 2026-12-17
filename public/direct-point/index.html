@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct Point 체크리스트</title>
+<meta name="claude:search" content="다이렉트결혼준비 포인트 가이드북의 카페활동, 박람회, 업체후기, 결혼준비 후기, 신혼임신출산, 블로그를 항목과 세부 주제까지 나눈 체크리스트. 주제마다 작성과 포인트 신청을 체크하면 완료 날짜가 기록되고 메모를 남길 수 있다. 검색, 상태별 보기, 접고 펼치기, 끌어서 순서 바꾸기, 항목 추가를 지원하는 노션 문서 모양의 목록 페이지.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{
+  /* layout: 노션 문서 한 단 (최대 900px), 카테고리별 데이터베이스 리스트, 행을 펼치면 조건 */
+  --bg:#ffffff; --text:#37352f; --muted:#787774; --line:#e9e9e7; --hover:#f1f1ef; --fill:#f7f6f3;
+  --accent:#2383e2; --pill:#e3e2e0; --pill-text:#32302c;
+  --green-bg:#dbeddb; --green-text:#1c3829; --blue-bg:#d3e5ef; --blue-text:#183347; --yellow-bg:#fdecc8; --yellow-text:#402c1b;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){color-scheme:dark;
+    --bg:#191919; --text:#e6e6e4; --muted:#9b9b98; --line:#2f2f2f; --hover:#262626; --fill:#202020;
+    --accent:#529cca; --pill:#373737; --pill-text:#d4d4d2;
+    --green-bg:#2b593f; --green-text:#d7f0df; --blue-bg:#28456c; --blue-text:#d6e6f7; --yellow-bg:#89632a; --yellow-text:#fbeecb;}
+}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#191919; --text:#e6e6e4; --muted:#9b9b98; --line:#2f2f2f; --hover:#262626; --fill:#202020;
+  --accent:#529cca; --pill:#373737; --pill-text:#d4d4d2;
+  --green-bg:#2b593f; --green-text:#d7f0df; --blue-bg:#28456c; --blue-text:#d6e6f7; --yellow-bg:#89632a; --yellow-text:#fbeecb;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.6}
+main{max-width:900px;margin:0 auto;padding:56px 24px 120px}
+@media (max-width:520px){main{padding:32px 16px 96px}}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.icon{font-size:64px;line-height:1;margin-bottom:12px}
+h1{font-size:38px;line-height:1.2;font-weight:700;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 28px;font-size:14px}
+.sub a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+h2{font-size:22px;font-weight:650;margin:44px 0 4px;line-height:1.3;scroll-margin-top:60px}
+h2 small{font-weight:400;font-size:13px;color:var(--muted);margin-left:8px}
+.cdesc{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+
+/* summary */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:6px;margin-bottom:10px}
+.stats div{padding:12px 14px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.3}
+.stats span{font-size:12.5px;color:var(--muted)}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+.bar{height:4px;background:var(--pill);border-radius:2px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.sync{font-size:12px;color:var(--muted);margin:0 0 26px}
+
+/* callout */
+.callout{background:var(--fill);border-radius:6px;padding:16px 18px;display:grid;gap:14px}
+.callout h3{margin:0 0 4px;font-size:14.5px;font-weight:650}
+.callout ul{margin:0;padding-left:20px}
+.callout li{margin:2px 0}
+.callout .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+@media (max-width:640px){.callout .cols{grid-template-columns:1fr}}
+.quote{border-left:3px solid var(--text);padding:2px 0 2px 12px;font-size:14px;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.quote q{quotes:none;flex:1 1 260px}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:5px;padding:3px 10px;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--hover)}
+
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:30px;padding:8px 0;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.tabs,.jump{display:flex;gap:2px;flex-wrap:wrap}
+.tab{border:0;background:none;border-radius:5px;padding:4px 9px;font-size:13.5px;color:var(--muted);cursor:pointer}
+.tab:hover{background:var(--hover)}
+.tab[aria-pressed="true"]{background:var(--hover);color:var(--text);font-weight:600}
+.jump a{font-size:13px;color:var(--muted);text-decoration:none;padding:4px 7px;border-radius:5px}
+.jump a:hover{background:var(--hover);color:var(--text)}
+
+/* list */
+.list{border-top:1px solid var(--line)}
+.item{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:7px 4px;border-radius:4px}
+.row:hover{background:var(--hover)}
+.tg{border:0;background:none;width:22px;height:22px;display:grid;place-items:center;cursor:pointer;border-radius:4px;color:var(--muted);padding:0}
+.tg svg{transition:transform .15s}
+.item.open .tg svg{transform:rotate(90deg)}
+.main{min-width:0;cursor:pointer}
+.name{font-weight:550}
+.item.done .name{color:var(--muted)}
+.meta{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt{font-variant-numeric:tabular-nums;font-size:13.5px;white-space:nowrap;text-align:right}
+.pt em{font-style:normal;font-size:11px;border-radius:3px;padding:1px 5px;margin-right:6px;background:var(--yellow-bg);color:var(--yellow-text)}
+.pt em.n{background:var(--pill);color:var(--pill-text)}
+.st{display:flex;gap:5px}
+.chip{border:0;border-radius:4px;padding:2px 8px;font-size:12.5px;cursor:pointer;background:var(--pill);color:var(--pill-text);white-space:nowrap;line-height:1.6}
+.chip:hover{filter:brightness(.96)}
+.chip.w[aria-pressed="true"]{background:var(--blue-bg);color:var(--blue-text)}
+.chip.a[aria-pressed="true"]{background:var(--green-bg);color:var(--green-text)}
+@media (max-width:640px){
+  .row{grid-template-columns:22px minmax(0,1fr) auto}
+  .st{grid-column:2 / -1}
+  .meta{white-space:normal}
+}
+.detail{display:none;padding:4px 8px 18px 36px;font-size:14px}
+.item.open .detail{display:block}
+@media (max-width:640px){.detail{padding-left:12px}}
+.props{display:grid;grid-template-columns:110px minmax(0,1fr);gap:3px 12px;margin:4px 0 12px;font-size:13.5px}
+.props dt{color:var(--muted)}
+.props dd{margin:0;overflow-wrap:anywhere}
+.detail h4{font-size:13px;font-weight:650;margin:14px 0 2px;color:var(--muted)}
+.detail ul{margin:0;padding-left:20px}
+.detail li{margin:3px 0;white-space:pre-line;overflow-wrap:anywhere}
+.detail .none{color:var(--muted)}
+.detail a{text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:3px}
+.empty{color:var(--muted);font-size:13.5px;padding:10px 4px;border-bottom:1px solid var(--line)}
+footer{margin-top:48px;font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+/* v3: 대·중·소분류 트리, 검색, 접기 */
+.row{grid-template-columns:16px 22px minmax(0,1fr);align-items:start;padding:9px 4px}
+.grip{border:0;background:none;width:16px;height:24px;display:grid;place-items:center;cursor:grab;color:var(--muted);opacity:.45;padding:0;border-radius:3px;touch-action:none}
+.row:hover .grip,.grip:focus-visible{opacity:1}
+.item.drag{background:var(--hover);box-shadow:0 2px 10px rgba(0,0,0,.18);position:relative;z-index:2}
+.item.drag .grip{cursor:grabbing;opacity:1}
+.tg{height:24px}
+.head{display:flex;gap:4px 12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.head .name{flex:1 1 180px;min-width:0}
+.name,.meta,.prog{cursor:pointer}
+.meta{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item.done > .row .name,.leaf.done .lname{text-decoration:line-through;text-decoration-color:var(--muted);color:var(--muted)}
+.pt{white-space:nowrap}
+.prog{font-size:12.5px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.st{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}
+.ck{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:13px;line-height:1;overflow:hidden}
+.ck label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;padding:6px 11px 6px 9px;white-space:nowrap}
+.ck input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer}
+.ck.w.on{background:var(--blue-bg);border-color:transparent;color:var(--blue-text)}
+.ck.a.on{background:var(--green-bg);border-color:transparent;color:var(--green-text)}
+.ck .dt{position:relative;display:inline-flex;align-items:center;padding:6px 11px 6px 9px;border-left:1px solid rgba(128,128,128,.35);font-variant-numeric:tabular-nums;font-size:12.5px;cursor:pointer}
+.ck .dt[hidden]{display:none}
+.ck .dt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
+.ck .dt:focus-within{outline:2px solid var(--accent);outline-offset:-2px;border-radius:0 999px 999px 0}
+.memo{display:block;width:100%;font:inherit;font-size:13px;line-height:1.5;color:var(--text);background:transparent;border:1px solid transparent;border-radius:4px;padding:3px 6px;margin:5px 0 0 -6px;resize:none;overflow:hidden}
+.memo::placeholder{color:var(--muted);opacity:.55}
+.memo:hover{border-color:var(--line)}
+.memo:focus{outline:0;border-color:var(--accent);background:var(--bg)}
+.item.force > .detail{display:block}
+.detail{padding:2px 4px 16px clamp(8px,6vw,48px)}
+.topics{border-left:2px solid var(--line);margin:4px 0 8px}
+.leaf{padding:10px 6px 9px 12px;border-bottom:1px solid var(--line)}
+.leaf:last-child{border-bottom:0}
+.leaf:hover{background:var(--hover)}
+.lname{font-weight:550}
+.ldesc{font-size:12.5px;color:var(--muted);white-space:pre-line;overflow-wrap:anywhere}
+.group{margin:2px 0}
+.ghead,.chead{border:0;background:none;display:flex;align-items:center;gap:8px;width:100%;text-align:left;cursor:pointer;border-radius:4px;padding:6px 4px;color:inherit;font:inherit}
+.ghead:hover,.chead:hover{background:var(--hover)}
+.gname{font-weight:600}
+.gprog{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gchev{display:grid;place-items:center;width:16px;color:var(--muted)}
+.gchev svg{transition:transform .15s}
+.group.open > .ghead .gchev svg,.group.force > .ghead .gchev svg,.cat.open > h2 .gchev svg,.cat.force > h2 .gchev svg{transform:rotate(90deg)}
+.gbody{display:none;padding-left:clamp(4px,3vw,24px)}
+.group.open > .gbody,.group.force > .gbody{display:block}
+h2{margin:36px 0 0}
+.chead{font-size:22px;font-weight:650;line-height:1.3;padding:4px}
+.chead small{margin-left:auto;font-weight:400;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cbar{height:3px;margin:4px 0 8px}
+.cbody{display:none}
+.cat.open > .cbody,.cat.force > .cbody{display:block}
+.cat{scroll-margin-top:96px}
+details.cond{margin:6px 0}
+details.cond > summary{cursor:pointer;font-size:13px;color:var(--muted);padding:4px 0;font-weight:600}
+details.cond > summary:hover{color:var(--text)}
+.form{display:grid;grid-template-columns:2fr 1fr;gap:10px 12px;margin:6px 0 10px;max-width:520px}
+.fld{display:grid;gap:3px;font-size:12.5px;color:var(--muted)}
+.fld input{font:inherit;font-size:14px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:6px 8px;width:100%;min-width:0}
+.fld input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.search{display:flex;gap:8px;flex:1 1 100%}
+.search input{flex:1;font:inherit;font-size:14px;color:var(--text);background:var(--fill);border:1px solid transparent;border-radius:6px;padding:6px 10px;min-width:0}
+.search input:focus{outline:0;border-color:var(--accent);background:var(--bg)}
+.add{border:0;background:none;color:var(--muted);font-size:13.5px;padding:7px 6px;cursor:pointer;border-radius:4px;width:100%;text-align:left}
+.add:hover{background:var(--hover);color:var(--text)}
+.btn.danger{color:#c4554d}
+.toolbar{flex-direction:column;align-items:stretch;gap:6px}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;flex:none}
+.jump{flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.jump a{border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+details.callout{display:block}
+details.callout > summary{cursor:pointer;font-weight:650;font-size:14.5px}
+details.callout[open] > summary{margin-bottom:12px}
+details.callout .cols{margin-top:14px}
+.callout .cols{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stats div{border-left:0;border-top:0}
+.form{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.props{grid-template-columns:minmax(80px,110px) minmax(0,1fr)}
+/* 누를 때 줄 전체가 아니라 체크 칩만 반응 */
+.row:hover,.leaf:hover{background:transparent}
+.ck,.ck label,.ck .dt,.memo,.name,.meta,.prog,.lname{-webkit-tap-highlight-color:transparent}
+.ck label{user-select:none;-webkit-user-select:none}
+.ck:active{filter:brightness(.95)}
+
+/* v4: 삭제 버튼, 색 칩 */
+:root{--red-bg:#ffe2dd;--red-text:#5d1715;--purple-bg:#e8deee;--purple-text:#412454;--orange-bg:#fadec9;--orange-text:#49290e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--red-bg:#6e3630;--red-text:#fbe4e1;--purple-bg:#492f64;--purple-text:#eadcf5;--orange-bg:#854c1d;--orange-text:#fbe4d0}}
+:root[data-theme="dark"]{--red-bg:#6e3630;--red-text:#fbe4e1;--purple-bg:#492f64;--purple-text:#eadcf5;--orange-bg:#854c1d;--orange-text:#fbe4d0}
+.green{--c-bg:var(--green-bg);--c-tx:var(--green-text)}.blue{--c-bg:var(--blue-bg);--c-tx:var(--blue-text)}
+.yellow{--c-bg:var(--yellow-bg);--c-tx:var(--yellow-text)}.red{--c-bg:var(--red-bg);--c-tx:var(--red-text)}
+.purple{--c-bg:var(--purple-bg);--c-tx:var(--purple-text)}.orange{--c-bg:var(--orange-bg);--c-tx:var(--orange-text)}
+.gray{--c-bg:var(--pill);--c-tx:var(--pill-text)}
+.chip{display:inline-flex;gap:6px;align-items:baseline;background:var(--c-bg);color:var(--c-tx);border-radius:6px;padding:3px 9px;font-size:13px;line-height:1.45;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.chip b{font-weight:650;white-space:nowrap}.chip b::after{content:"";display:inline-block;width:1px;height:10px;background:currentColor;opacity:.3;margin-left:6px}
+a.chip:hover{filter:brightness(.96)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.sec{border-left:3px solid var(--c-bg);padding:2px 0 2px 12px;margin:12px 0}
+.detail .sec h4{margin:0 0 4px;color:inherit}
+.sec h4 .chip{font-weight:650;font-size:12.5px}
+.sec ul{margin:0;padding-left:18px}
+.sec li.qa{list-style:none;margin-left:-18px;display:flex;gap:8px;align-items:baseline}
+.sec li.qa b{flex:none;width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-size:11.5px;background:var(--c-bg);color:var(--c-tx)}
+.sec li.qa.a b{background:var(--pill);color:var(--pill-text)}
+.sec li.qa.q{font-weight:600;margin-top:6px}
+details.cond > summary{display:inline-flex;align-items:center;gap:6px;list-style:none;background:var(--fill);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--text)}
+details.cond > summary::-webkit-details-marker{display:none}
+details.cond > summary::before{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .15s;opacity:.6}
+details.cond[open] > summary::before{transform:rotate(45deg)}
+details.cond[open] > summary{background:var(--yellow-bg);color:var(--yellow-text);border-color:transparent}
+.x{flex:none;border:0;background:none;color:var(--muted);opacity:.5;cursor:pointer;border-radius:5px;min-width:26px;height:24px;display:inline-grid;place-items:center;padding:0 5px;font:inherit;font-size:12px;-webkit-tap-highlight-color:transparent}
+.x:hover,.x:focus-visible{opacity:1;background:var(--red-bg);color:var(--red-text)}
+.x.arm{opacity:1;background:var(--red-bg);color:var(--red-text);font-weight:650;padding:0 8px}
+.head{align-items:center}
+.lhead{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.lhead .lname{min-width:0}
+details.trash{margin:10px 0 0;border-top:1px dashed var(--line);padding-top:6px}
+details.trash[hidden]{display:none}
+details.trash > summary{cursor:pointer;font-size:13px;color:var(--muted);padding:5px 6px;border-radius:4px}
+details.trash > summary:hover{background:var(--hover);color:var(--text)}
+.tlist{padding:4px 6px 8px}
+.trow{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.trow .tname{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.tlist > .btn{margin-top:8px}
+
+/* v5: 카테고리 아이콘과 색 */
+.jump{gap:8px}
+.jump a{display:inline-flex;align-items:center;gap:6px;background:var(--c-bg);color:var(--c-tx);border:0;border-radius:8px;padding:6px 11px;font-weight:600}
+.jump a:hover{background:var(--c-bg);color:var(--c-tx);filter:brightness(.96)}
+.jump a small{font-weight:500;font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
+.jump .ico{font-size:14px;line-height:1}
+h2{margin:40px 0 0}
+.chead{gap:10px;padding:6px 6px 6px 4px}
+.cico{flex:none;width:34px;height:34px;border-radius:9px;background:var(--c-bg);display:grid;place-items:center;font-size:18px;line-height:1}
+.chead .cname{min-width:0}
+.chead small{background:var(--c-bg);color:var(--c-tx);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.cbar{height:4px;margin:6px 0 10px;background:var(--c-bg)}
+.cbar i{background:var(--c-tx);opacity:.75}
+.cdesc{margin:0 0 6px;padding-left:4px}
+</style>
+</head>
+<body>
+<main>
+  <div class="icon" aria-hidden="true">💰</div>
+  <h1>Direct Point 체크리스트</h1>
+  <p class="sub"><a href="http://guide.directwed.co.kr/" target="_blank" rel="noopener">포인트 가이드북</a> 기준 · 확인일 2026-12-16 · 포인트는 우수 후기 기준으로 표시</p>
+
+  <div class="stats">
+    <div><b id="s-total">0P</b><span>받을 수 있는 포인트 (주제당 1회)</span></div>
+    <div><b id="s-w">0</b><span>작성 완료</span></div>
+    <div><b id="s-a">0</b><span>신청 완료</span></div>
+    <div><b id="s-pt">0P</b><span>신청한 포인트</span></div>
+  </div>
+  <div class="bar"><i id="s-bar"></i></div>
+  <p class="sync" id="sync">체크, 날짜, 메모, 순서는 이 브라우저에 저장됩니다.</p>
+
+  <details class="callout" open>
+    <summary>공통 조건 (모든 항목에 똑같이 붙는 조건)</summary>
+    <div>각 항목을 펼치면 그 항목에만 있는 조건과 세부 주제가 나옵니다. 블로그 포스팅은 우수 기준이 조금 달라서 해당 항목의 작성 조건에 따로 적혀 있습니다.</div>
+    <div class="cols">
+      <div>
+        <h3>우수 후기 기준</h3>
+        <ul>
+          <li>글 500자 이상 (ㅋ·ㅎ·! 같은 특수문자, 공백, 이모티콘, 스티커 제외)</li>
+          <li>직접 찍은 사진 3장 이상</li>
+          <li>해시태그 5개 이상</li>
+          <li>제목에 [우수후기] 같은 단어는 넣지 않기</li>
+          <li>신청할 때 우수를 직접 선택. 일반으로 적립받은 글은 우수로 바꿀 수 없음</li>
+        </ul>
+      </div>
+      <div>
+        <h3>모든 글</h3>
+        <ul>
+          <li>ChatGPT, Gemini 등 AI로 쓴 후기는 적립 불가</li>
+          <li>직접 겪은 내용을 후기 형태로. 정보 나열이나 광고성 글은 거절</li>
+          <li>제목은 업체명 + 후기 내용. 지나치게 짧은 제목은 거절</li>
+          <li>다른 게시글이나 본인 블로그와 같은 내용·사진은 적립 불가</li>
+          <li>적립받은 글을 지우면 포인트 회수, 재적립 불가</li>
+          <li>계약을 취소하면 적립된 포인트 회수</li>
+        </ul>
+      </div>
+      <div>
+        <h3>사진</h3>
+        <ul>
+          <li>방문·상담 때 직접 찍은 사진만</li>
+          <li>모니터·휴대폰 화면을 찍은 사진, 퍼온 사진은 불가</li>
+          <li>화장실, 계단, 엘리베이터, 팜플렛, 명함, 가는 길, 커피처럼 후기와 무관한 사진은 불가</li>
+        </ul>
+      </div>
+      <div>
+        <h3>글 맨 위에 넣을 문구</h3>
+        <div class="quote"><q id="ftc">다이렉트결혼준비를 소개하면서 다이렉트결혼준비로부터 웨딩소품(부케, 폐백 등) 등을 구입할 수 있는 포인트를 받을 수 있었음.</q><button class="btn" id="copy" type="button">문구 복사</button></div>
+        <ul style="margin-top:6px"><li>본문과 같은 글자 크기와 색으로, 게시글 최상단에</li></ul>
+      </div>
+    </div>
+  </details>
+
+  <nav class="jump" id="jump" aria-label="카테고리"></nav>
+
+  <div class="toolbar">
+    <div class="search"><input id="q" type="search" placeholder="항목, 주제 검색 (예: 드레스, 상담)" aria-label="항목 검색"><button class="btn" id="expand" type="button">모두 펼치기</button></div>
+    <div class="tabs" role="group" aria-label="상태로 걸러 보기">
+      <button class="tab" type="button" data-f="all" aria-pressed="true">전체</button>
+      <button class="tab" type="button" data-f="todo" aria-pressed="false">미작성</button>
+      <button class="tab" type="button" data-f="written" aria-pressed="false">작성했고 미신청</button>
+      <button class="tab" type="button" data-f="applied" aria-pressed="false">신청 완료</button>
+    </div>
+  </div>
+
+  <div id="cats"></div>
+  <footer>항목 이름, 포인트, 조건은 가이드북 원문에서 가져왔습니다. 규정은 바뀔 수 있으니 신청 전에 각 항목의 가이드 원문을 확인하세요.</footer>
+</main>
+
+<script type="application/json" id="data">[{"id":"cafe","name":"카페활동","desc":"네이버 다이렉트결혼준비 카페 내에서 다양한 활동 시 포인트 지급","items":[{"id":"cafe-4","name":"회원간 댓글교류","url":"http://guide.directwed.co.kr/main/detail?idx=4&ridx=2","normal":1000,"best":null,"count":"일 1회 (익월 1일부터 전월 활동분 신청 가능)","board":"","boardUrl":"","label":"회원간 댓글 교류","sections":[{"title":"규정","rules":["다이렉트결혼준비 카페 내 모든 게시판에 다양한 댓글을 남기고 회원들과 교류해 주세요.","하루에 댓글 10개 이상, 1개의 댓글당 10자 이상의 댓글을 남길 경우 지급되며, 하루 한번만 신청 가능합니다.","댓글내용이 너무 짧거나 과도하게 반복적인 중복 댓글이 달리는 경우 포인트 지급을 거절될 수 있습니다.","대댓글, 본인글의 댓글은 개수에 포함되지 않습니다.","타인의 같은 게시글에 댓글을 여러 번 남긴 경우, 첫 댓글 1개만 인정됩니다.","이모티콘(ㅋ,ㅎ,ㅠ 등), 특수문자(^^, ♡ 등) 등은 글자수에 포함되지 않습니다.","축하드려요, 축하드립니다. 예쁘네요. 예쁘시네요. 맛있어보여요. 큰산 넘으셨네요 등의 중복, 반복 댓글은 적립 불가","내용을 읽지 않고도 작성할 수 있는 지나치게 성의 없는 댓글은 적립 불가","타인의 댓글을 복사, 수정하여 작성한 댓글은 적립 불가","부족한 날짜만 제외 후 신청하는 악용을 막기 위해 규정 미달, 부족한 날짜를 거절사유로 전달드리지 않으니 규정에 맞는 날만 정확히 확인 후 신청 바랍니다.","한달 최대 1만점까지만 적립 가능합니다. (일 1,000점, 최대 10일 적립 가능)","예식 완료 후 최대 2년까지만 적립 가능 합니다. (촬영만 진행하신 고객님의 경우 촬영일로부터 2년)","거절된 내용의 댓글을 수정하여 작성한 날짜의 월이 바뀐 날짜로 적립 신청, 적립 받는 경우 악용으로 구분하여 포인트 활동 정지 됩니다.","한 개의 게시판이 아닌 여러 게시판에서 다양한 댓글 작성 바랍니다.","AI 또는 매크로를 활용한 댓글 작성 여부를 확인할 필요가 있는 경우, 댓글을 작성하고 등록하는 과정이 담긴 영상 제출을 요청드릴 수 있습니다."]},{"title":"신청방법","rules":["한달동안 남긴 댓글 내역을 모아 다음달 1일 이후 포인트적립 신청합니다.\n(예시 : 2019년 1월에 작성한 댓글 내역 → 2019년 2월 1일 이후 적립신청 가능)","신청하실 때 ’10개 이상 댓글을 다신 날’ 을 여러 날짜를 선택해서 포인트 신청 가능합니다.","신청 날짜 중 하루라도 조건 미충족 시 신청은 거절처리 되며 재신청주시기 바랍니다."]},{"title":"자주 묻는 질문","rules":["Q: 댓글을 달았던 글이 삭제되서 10개 미만이 되었어요.","A: 본 글이 삭제되어도 댓글을 남겼다는 기록은 남으니 걱정하지 않으셔도 됩니다."]}],"groups":[],"topics":[],"imgs":1,"hint":"다이렉트결혼준비 카페 내 모든 게시판에 다양한 댓글을 남기고 회원들과 교류해 주세요."},{"id":"cafe-5","name":"결혼준비 자료실","url":"http://guide.directwed.co.kr/main/detail?idx=5&ridx=2","normal":5000,"best":null,"count":"1회","board":"결혼준비 자료실","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=91&search.boardtype=L","label":"결혼준비 자료실","sections":[{"title":"규정","rules":["카페 내 결혼준비 자료실에 결혼준비에 유용하게 사용할 수 있는 자료를 카페글 첨부파일로 올려주세요.\n(예 : 웨딩홀 투어 전 체크리스트, 결혼준비 시작 체크리스트, 플래너 상담 전 준비 리스트 등)","반드시 해당 글에 첨부파일로 등록해야 합니다. 외부링크(블로그, 개인홈페이지 등)는 안됩니다.","포인트 적립과 관련된 자료는 적립 불가합니다.","외부사이트, 업체공식홈페이지 등에서 쉽게 구할 수 있는 자료(약도, 화보집 등), 비제휴업체 자료, 음원 등 법적분쟁소지가 있는 자료는 적립이 불가능합니다.","이미지 자료는 적립 불가 합니다."]},{"title":"신청방법","rules":["위 규정에 맞추어 카페 내 [결혼준비 자료실] 에 자료를 등록 후 결혼준비 자료실 포인트를 신청하시면 됩니다."]},{"title":"자주 묻는 질문","rules":["Q: 어떤 주제의 자료를 올리면 되나요?","A: 다양한 정보를 담은 결혼준비 정보자료면 됩니다. 단 포인트적립자료, 길일은 안됩니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"카페 내 결혼준비 자료실에 결혼준비에 유용하게 사용할 수 있는 자료를 카페글 첨부파일로 올려주세요. (예 : 웨딩홀 투어 전 체크리스트, 결혼준비 시작 체크리스트"},{"id":"cafe-6","name":"궁금한점 질문답변","url":"http://guide.directwed.co.kr/main/detail?idx=6&ridx=2","normal":1000,"best":null,"count":"최초 1회만 적립 가능","board":"궁금한점 질문답변","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=34&search.boardtype=L","label":"다이렉트카페 게시글 - 궁금한점 질문답변 게시판","sections":[{"title":"규정","rules":["궁금한점 질문답변 게시판에 결혼준비, 신혼생활 뿐만 아니라 그 외 다양한 질문과 고민등을 올려 주세요.","특별한 양식 제한은 없으나 너무 무성의한 내용으로 판단되는 경우 거절될 수 있습니다."]},{"title":"신청방법","rules":["위 규정에 맞추어 카페 내 [궁금한점 질문답변] 게시판에 질문을 등록한 후 포인트를 신청하시면 됩니다."]},{"title":"자주 묻는 질문","rules":["Q: 아무 질문이나 상관없나요?","A: 질문의 주제는 상관없으나 가능하면 다른 결혼예정자, 신혼부부 커플들도 궁금해할 만한 내용이면 더욱 좋습니다.\n단 비제휴업체 관련 질문글의 경우 적립이 불가능하거나 적립받기 전에 무통보 삭제될 수 있습니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"궁금한점 질문답변 게시판에 결혼준비, 신혼생활 뿐만 아니라 그 외 다양한 질문과 고민등을 올려 주세요."},{"id":"cafe-7","name":"결혼준비 비용&계약 내용 공개","url":"http://guide.directwed.co.kr/main/detail?idx=7&ridx=2","normal":3000,"best":10000,"count":"1회","board":"내 계약내용 공개","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=125&search.boardtype=L","label":"결혼준비 비용&계약 내용 공개","sections":[{"title":"규정","rules":["다이렉트결혼준비 스드메 상담 후 어떻게 견적을 받았고 계약했는지 공개해 주세요.","스드메 업체명과 견적받은 가격 내용은 필수 포함하여 작성해주세요.","후기 신청 시 우수/일반 중 작성하신 조건에 맞게 직접 선택하여 신청하셔야하며 한 번 적립받은 일반 후기는 우수후기로 수정 적립이 불가합니다."]},{"title":"신청방법","rules":["위 규정에 맞추어 카페 내 [내 계약내용 공개] 게시판에 게시글을 등록한 후 포인트를 신청하시면 됩니다."]},{"title":"자주 묻는 질문","rules":["Q: 일반, 우수 한번씩 각각 신청할 수 있나요?","A: 불가능합니다.","Q: 방문하지 않고 온라인으로 계약을 해서 찍은 사진이 없는데 우수후기로 신청할 수 있나요?","A: 온라인계약자에 한해 받은 온라인계약서의 캡쳐화면, 웨딩담당자와의 카카오톡 캡쳐화면으로 신청 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트결혼준비 스드메 상담 후 어떻게 견적을 받았고 계약했는지 공개해 주세요."},{"id":"cafe-8","name":"내 신랑신부 자랑하기","url":"http://guide.directwed.co.kr/main/detail?idx=8&ridx=2","normal":3000,"best":null,"count":"1회","board":"내 신랑신부 자랑하기","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=160&search.boardtype=L","label":"내 신랑신부 자랑하기","sections":[{"title":"규정","rules":["여러분의 신랑 또는 신부를 칭찬해 주세요.","왜 결혼을 결정하게 되었는지, 어떻게 처음 만났는지, 그 사람의 장점은 무엇인지 등을 써 주시면 됩니다.","특별한 양식 제한은 없으나 너무 무성의한 내용으로 판단되는 경우 거절 가능합니다."]},{"title":"신청방법","rules":["위 규정에 맞추어 카페 내 [내 신랑신부 자랑하기] 게시판에 글을 등록한 후 포인트를 신청하시면 됩니다."]},{"title":"자주 묻는 질문","rules":["Q: 신랑1번, 신부1번 작성해도 되나요?","A: 한 커플당 1회만 신청 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"여러분의 신랑 또는 신부를 칭찬해 주세요."},{"id":"cafe-9","name":"우리 결혼합니다","url":"http://guide.directwed.co.kr/main/detail?idx=9&ridx=2","normal":3000,"best":null,"count":"1회","board":"우리 결혼합니다","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=123&search.boardtype=L","label":"우리 결혼합니다","sections":[{"title":"규정","rules":["결혼소식을 알리고 많은 사람들께 축하인사를 받아 보세요.","결혼을 앞둔 소감, 느낌 등을 자유롭게 공유해 주세요.","본식 30일~본식 전날까지만 작성 가능합니다.","내용에 정확한 본식 날짜가 포함되어야 합니다.","특별한 양식 제한은 없으나 너무 무성의한 내용으로 판단되는 경우 거절 가능합니다.","본식 날짜를 제목에 필수 작성"]},{"title":"신청방법","rules":["위 규정에 맞추어 카페 내 [우리 결혼합니다] 게시판에 글을 등록한 후 포인트를 신청하시면 됩니다."]},{"title":"자주 묻는 질문","rules":["Q: 글 작성은 본식이전에 했는데 포인트 신청은 본식이후에 해도 되나요?","A: 본식 30일~본식전날 체크는 글 작성일 기준으로만 확인합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"결혼소식을 알리고 많은 사람들께 축하인사를 받아 보세요."},{"id":"cafe-13","name":"허니문 지역선정 이유","url":"http://guide.directwed.co.kr/main/detail?idx=13&ridx=2","normal":3000,"best":null,"count":"1회","board":"허니문 지역선정 이유","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=161&search.boardtype=L","label":"허니문 지역 선정 이유","sections":[{"title":"규정","rules":["허니문(신혼여행) 지역을 결정한 후, 왜 그 지역을 결정했는지에 대한 이유를 올려주세요."]},{"title":"신청방법","rules":["위 규정에 맞추어 카페 내 [허니문 지역 선정이유] 게시판에 글을 등록한 후 포인트를 신청하시면 됩니다."]},{"title":"자주 묻는 질문","rules":["Q: 제휴 여행사에서 진행하지 않아도 적립신청할 수 있나요?","A: 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"허니문(신혼여행) 지역을 결정한 후, 왜 그 지역을 결정했는지에 대한 이유를 올려주세요."},{"id":"cafe-15","name":"데이트 맛집 소개","url":"http://guide.directwed.co.kr/main/detail?idx=15&ridx=2","normal":1000,"best":null,"count":"월 1회","board":"데이트 맛집 소개","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=196&search.boardtype=L","label":"데이트 맛집 소개","sections":[{"title":"규정","rules":["신랑신부님의 데이트 장소, 맛집을 다른분들께 추천해주세요.","글자수 300자 이상, 사진 3장 이상, 해쉬태그 5개 이상 작성 필수","제목에는 지역명, 상호를 반드시 기입해주세요.","월 최대 1회 적립 가능","단 해당 장소와 지나치게 연관이 적은 사진은 적립이 불가능합니다.","배달음식 적립 불가","매장 내 촬영하신 사진만 적립 가능합니다. 포장한 음식을 매장 외 야외나 집에서 찍은 경우 적립 불가 합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"신랑신부님의 데이트 장소, 맛집을 다른분들께 추천해주세요."},{"id":"cafe-16","name":"다이어트 후기","url":"http://guide.directwed.co.kr/main/detail?idx=16&ridx=2","normal":1000,"best":null,"count":"2회","board":"후기(다이어트)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=189&search.boardtype=L","label":"후기 - 다이어트","sections":[{"title":"규정","rules":["현재 다이어트를 하고 계신 혹은 다이어트를 끝낸 후기를 남겨주세요.","특정 업체를 통해 진행하신 후기는 적립 불가합니다.","Before & After 사진을 첨부해주시면 더욱 좋습니다.","다이어트 방법을 제목과 글 내용에 반드시 기재해주세요.","글자수 300자 이상, 사진 3장 이상, 해쉬태그 5개 이상 작성 필수","최대 2회 적립 가능하나 동일 날짜의 글로 2번은 적립 불가","다이어트앱 등 캡쳐본은 적립이 불가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"현재 다이어트를 하고 계신 혹은 다이어트를 끝낸 후기를 남겨주세요."},{"id":"cafe-97","name":"결혼준비 토론방","url":"http://guide.directwed.co.kr/main/detail?idx=97&ridx=2","normal":10000,"best":null,"count":"월 1회 (최대 10건)","board":"결혼준비 토론방","boardUrl":"https://cafe.naver.com/directwedding?iframe_url=/ArticleList.nhn%3Fsearch.clubid=25228091%26search.menuid=113%26search.boardtype=L","label":"결혼준비 토론방","sections":[{"title":"규정","rules":["21년 11월 1일 이후 작성 게시글","본인이 작성한 댓글, 대댓글, 한사람이 여러번 작성한 댓글을 제외한 50개 이상의 댓글","결혼관련, 결혼 준비 과정 주제가 아닌 경우는 적립 불가합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"21년 11월 1일 이후 작성 게시글"},{"id":"cafe-112","name":"좋아요 30개 이상 이벤트","url":"http://guide.directwed.co.kr/main/detail?idx=112&ridx=2","normal":1000,"best":null,"count":"월 2회 (최대 10건)","board":"","boardUrl":"","label":"좋아요 30개 이상 이벤트","sections":[{"title":"규정","rules":["25년 9월 1일 이후 카페에 작성된 모든 게시글(자유주제)","내가 작성한 게시글 중 '좋아요' 30개 이상 받은 게시글","심사 시점 게시글이 삭제되거나 '좋아요'가 30개 미만인 경우 적립 불가","게시글 내 '좋아요'를 독려하는 문구 작성 가능(단, '좋아요'만을 요청하는 별도 게시글 작성은 불가/삭제처리)"]}],"groups":[],"topics":[],"imgs":0,"hint":"25년 9월 1일 이후 카페에 작성된 모든 게시글(자유주제)"}]},{"id":"fair","name":"박람회","desc":"다이렉트 박람회 방문 및 이용후기 작성 시 받을수 있는 포인트","items":[{"id":"fair-17","name":"웨딩박람회 방문","url":"http://guide.directwed.co.kr/main/detail?idx=17&ridx=3","normal":30000,"best":null,"count":"1회","board":"","boardUrl":"","label":"다이렉트웨딩박람회 방문포인트","sections":[{"title":"규정","rules":["매주 열리는 다이렉트결혼준비 박람회 방문 시 지급됩니다.","방문시 받으신 혼수카드(스티커판)를 찍은 사진을 첨부하셔야 방문이 확인됩니다.","회원 본인이 받으신 혼수카드인지 확인하기 위해 혼수카드에 적혀있는 성명 및 연락처 확인이 필요합니다. 이 부분을 가리면 승인이 불가능합니다.","온라인 계약포인트와 중복적립이 불가능합니다.","죄송하지만 지사 자체에서 진행하는 박람회는 포인트 지급이 불가 합니다. 다이렉트 카페 내 공지사항에 기재 되어있는 날짜의 박람회만 포인트 지급이 가능합니다.\n25년 1월 1일 기준 적립 가능한 지역은 서울, 수원, 인천, 부산, 창원, 울산 입니다."]},{"title":"신청방법","rules":["방문일자 기입, 방문시 받으신 혼수카드(스티커판)을 사진으로 찍어 첨부하신 후 포인트를 신청해 주세요.","실제 방문여부 확인 후 포인트가 지급됩니다."]},{"title":"자주 묻는 질문","rules":["Q: 혼수카드 사진을 찍지 않았는데 웨딩계약서로 첨부하면 안되나요?","A: 혼수카드 사진으로만 방문 증명이 가능합니다.","Q: 박람회 당일날 혼수카드를 제출하지 않고 가지고와버렸습니다. 어떻게하나요?","A: 혼수카드 사진을 찍어 포인트 신청하시면 적립 가능합니다.","Q: 여러번 박람회를 가도 한번만 신청 가능한가요?","A: 방문회 방문횟수와 상관없이 한번만 신청 가능합니다."]}],"groups":[],"topics":[],"imgs":1,"hint":"매주 열리는 다이렉트결혼준비 박람회 방문 시 지급됩니다."},{"id":"fair-79","name":"다이렉트웨딩박람회장 업체상담","url":"http://guide.directwed.co.kr/main/detail?idx=79&ridx=3","normal":5000,"best":null,"count":"업체별 1회 (품목별 최대 2회)","board":"","boardUrl":"","label":"다이렉트웨딩박람회장 업체상담","sections":[{"title":"규정","rules":["다이렉트결혼준비 박람회 방문하셔서 참여 혼수업체와 상담 시 지급됩니다.","방문시 받으신 혼수카드(스티커판)에 해당업체 상담후 도장을 받으셔야 확인이 됩니다.","회원 본인이 받으신 혼수카드인지 확인하기 위해 혼수카드에 적혀있는 성명 및 연락처 확인이 필요합니다. 이 부분을 가리면 승인이 불가능합니다.","죄송하지만 지사 자체에서 진행하는 박람회는 포인트 지급이 불가 합니다. 다이렉트 카페 내 공지사항에 기재 되어있는 날짜의 박람회만 포인트 지급이 가능합니다."]},{"title":"신청방법","rules":["상담업체명, 방문시 받으신 혼수카드(스티커판)을 첨부하신 후 포인트를 신청해 주세요.","실제 방문여부 확인 후 포인트가 지급됩니다."]},{"title":"자주 묻는 질문","rules":["Q: 혼수카드를 잃어버렸는데 업체 계약서로 첨부하면 안되나요?","A: 혼수카드로만 방문증명이 가능합니다.","Q: 여러 날에 걸쳐서 상담을 받아도 되나요? (각각 다른 업체일 경우)","A: 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트결혼준비 박람회 방문하셔서 참여 혼수업체와 상담 시 지급됩니다."},{"id":"fair-80","name":"웨딩박람회 후기","url":"http://guide.directwed.co.kr/main/detail?idx=80&ridx=3","normal":5000,"best":10000,"count":"1회","board":"업체후기(다이렉트)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=134&search.boardtype=L","label":"다이렉트웨딩박람회 후기","sections":[{"title":"규정","rules":["박람회 후기는 지정된 위치 (카페 - 업체후기(다이렉트) 게시판)에 작성해주셔야 합니다.","다이렉트 박람회에 방문하여 혼수 업체(한복, 예물, 예복 등) 상담, 계약 내용을 작성해 주세요.(상담만 받아도 적립 가능)","박람회에 방문하여 상담받은 후기, 박람회 전반적인 분위기 느낀점 등을 자유롭게 후기로 작성해 주세요.","박람회(예복), 박람회(예물), 박람회(한복) 등 혼수 상담/계약시 적립 가능한 품목이 따로 있어 하나의 업체 후기만 작성 시 적립 불가합니다.(하나의 업체 후기 + 박람회 전반적인 분위기 후기는 적립 가능.)","플래너와 스드메 상담, 계약 하신 후기는 다이렉트 상담방문 품목으로 신청 부탁드립니다.","지방지사 자체에서 진행하는 박람회는 포인트 지급이 불가 합니다. 다이렉트 카페 내 공지사항에 공지된 날짜의 박람회만 포인트 지급이 가능합니다."]},{"title":"제목 및 내용 상세규정","rules":["제목에는 지역명과 웨딩박람회 관련 키워드가 포함되어야 합니다.\n(예 : '서울 웨딩박람회 상담받고 온 후기' / '부산 웨딩박람회 다녀온 후기' / '서울 웨딩박람회 일정 보고 방문한 후기' 등)"]}],"groups":[],"topics":[],"imgs":0,"hint":"박람회 후기는 지정된 위치 (카페 - 업체후기(다이렉트) 게시판)에 작성해주셔야 합니다."},{"id":"fair-81","name":"박람회 후기(한복)","url":"http://guide.directwed.co.kr/main/detail?idx=81&ridx=3","normal":5000,"best":10000,"count":"1회","board":"업체후기(박람회)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=144&search.boardtype=L","label":"다이렉트웨딩박람회 후기 - 한복","sections":[{"title":"규정","rules":["다이렉트를 통해 해당 품목 계약하신 건에 대해서만 적립 가능합니다.","박람회에서 정계약 하셨더라도 업체 매장 방문하여 잔금 완납 후 적립 가능 합니다. 계약 확인은 완납 일로 부터 최대 4주 정도 소요될 수 있습니다. (상담만 받은 경우 적립 불가)","박람회에 방문하여 한복업체 상담, 계약한 내용 위주로 후기를 작성해 주세요.","박람회 한복 후기는 지정된 위치 (카페 - 업체후기(박람회) 게시판)에 작성해주셔야 합니다.","죄송하지만 지사 자체에서 진행하는 박람회는 포인트 지급이 불가 합니다. 다이렉트 카페 내 공지사항에 기재 되어있는 날짜의 박람회만 포인트 지급이 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트를 통해 해당 품목 계약하신 건에 대해서만 적립 가능합니다."},{"id":"fair-82","name":"박람회 후기(예물)","url":"http://guide.directwed.co.kr/main/detail?idx=82&ridx=3","normal":5000,"best":10000,"count":"1회","board":"업체후기(박람회)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=144&search.boardtype=L","label":"다이렉트웨딩박람회 후기 - 예물","sections":[{"title":"규정","rules":["다이렉트를 통해 해당 품목 계약하신 건에 대해서만 적립 가능합니다.","박람회에서 정계약 하셨더라도 업체 매장 방문하여 잔금 완납 후 적립 가능 합니다. 계약 확인은 완납 일로 부터 최대 4주 정도 소요될 수 있습니다. (상담만 받은 경우 적립 불가)","박람회에 방문하여 예물업체 상담, 계약한 내용 위주로 후기를 작성해 주세요.","박람회 예물 후기는 지정된 위치 (카페 - 업체후기(박람회) 게시판)에 작성해주셔야 합니다.","죄송하지만 지사 자체에서 진행하는 박람회는 포인트 지급이 불가 합니다. 다이렉트 카페 내 공지사항에 기재 되어있는 날짜의 박람회만 포인트 지급이 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트를 통해 해당 품목 계약하신 건에 대해서만 적립 가능합니다."},{"id":"fair-83","name":"박람회 후기(예복)","url":"http://guide.directwed.co.kr/main/detail?idx=83&ridx=3","normal":5000,"best":10000,"count":"1회","board":"업체후기(박람회)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=144&search.boardtype=L","label":"다이렉트웨딩박람회 후기 - 예복","sections":[{"title":"규정","rules":["다이렉트를 통해 해당 품목 계약하신 건에 대해서만 적립 가능합니다.","박람회에서 정계약 하셨더라도 업체 매장 방문하여 잔금 완납 후 적립 가능 합니다. 계약 확인은 완납 일로 부터 최대 4주 정도 소요될 수 있습니다. (상담만 받은 경우 적립 불가)","박람회에 방문하여 예복업체 상담, 계약한 내용 위주로 후기를 작성해 주세요.","박람회 예복 후기는 지정된 위치 (카페 - 업체후기(박람회) 게시판)에 작성해주셔야 합니다.","죄송하지만 지사 자체에서 진행하는 박람회는 포인트 지급이 불가 합니다. 다이렉트 카페 내 공지사항에 기재 되어있는 날짜의 박람회만 포인트 지급이 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트를 통해 해당 품목 계약하신 건에 대해서만 적립 가능합니다."},{"id":"fair-84","name":"박람회 후기(허니문)","url":"http://guide.directwed.co.kr/main/detail?idx=84&ridx=3","normal":5000,"best":10000,"count":"1회","board":"업체후기(박람회)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=144&search.boardtype=L","label":"다이렉트웨딩박람회 후기 - 허니문","sections":[{"title":"규정","rules":["다이렉트를 통해 해당 품목 계약하신 건에 대해서만 적립 가능합니다.","박람회에서 정계약 하셨더라도 업체 매장 방문하여 잔금 완납 후 적립 가능 합니다. 계약 확인은 완납 일로 부터 최대 4주 정도 소요될 수 있습니다. (상담만 받은 경우 적립 불가)","박람회에 방문하여 허니문 업체 상담, 계약한 내용 위주로 후기를 작성해 주세요.","박람회 허니문 후기는 지정된 위치 (카페 - 업체후기(박람회) 게시판)에 작성해주셔야 합니다.","죄송하지만 지사 자체에서 진행하는 박람회는 포인트 지급이 불가 합니다. 다이렉트 카페 내 공지사항에 기재 되어있는 날짜의 박람회만 포인트 지급이 가능합니다.","지역에 따라 포인트 적립이 불가할 수 있으니 사전에 허니문 계약 담당자에게 확인 부탁 드립니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트를 통해 해당 품목 계약하신 건에 대해서만 적립 가능합니다."},{"id":"fair-85","name":"박람회 후기(가전)","url":"http://guide.directwed.co.kr/main/detail?idx=85&ridx=3","normal":5000,"best":10000,"count":"1회","board":"업체후기(박람회)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=144&search.boardtype=L","label":"다이렉트웨딩박람회 후기 - 가전","sections":[{"title":"규정","rules":["다이렉트를 통해 해당 품목 계약하신 건에 대해서만 적립 가능합니다.","박람회에서 정계약 하셨더라도 업체 매장 방문하여 잔금 완납 후 적립 가능 합니다. 계약 확인은 완납 일로 부터 최대 4주 정도 소요될 수 있습니다. (상담만 받은 경우 적립 불가)","박람회에 방문하여 가전 업체 상담, 계약한 내용 위주로 후기를 작성해 주세요.","박람회 가전 후기는 지정된 위치 (카페 - 업체후기(박람회) 게시판)에 작성해주셔야 합니다.","죄송하지만 지사 자체에서 진행하는 박람회는 포인트 지급이 불가 합니다. 다이렉트 카페 내 공지사항에 기재 되어있는 날짜의 박람회만 포인트 지급이 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트를 통해 해당 품목 계약하신 건에 대해서만 적립 가능합니다."}]},{"id":"vendor","name":"업체후기","desc":"다이렉트 제휴업체 이용후기","items":[{"id":"vendor-10","name":"우리 결혼했어요","url":"http://guide.directwed.co.kr/main/detail?idx=10&ridx=4","normal":5000,"best":10000,"count":"1회","board":"우리 결혼했어요","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=124&search.boardtype=L","label":"우리 결혼했어요 우리 결혼했어요(우수글)","sections":[{"title":"규정","rules":["본식 전반의 진행준비과정, 업체별 후기를 공유해 주세요. (웨딩홀, 본식드메, 스냅, DVD, 웨딩카, 폐백 등)","본식 이후에만 작성 가능합니다.","내용에 정확한 본식 날짜가 포함되어야 합니다.","비제휴업체에 대한 후기,추천 내용이 포함되어 있을경우 승인 거절됩니다."]},{"title":"신청방법","rules":["위 규정에 맞추어 카페 내 [우리 결혼했어요] 게시판에 글을 등록한 후 포인트를 신청하시면 됩니다."]},{"title":"자주 묻는 질문","rules":["Q: 제휴업체와 비제휴업체 내용을 섞어서 쓰면 안되나요?","A: 제휴업체 내용만으로 작성해 주셔야 포인트 승인이 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"본식 전반의 진행준비과정, 업체별 후기를 공유해 주세요. (웨딩홀, 본식드메, 스냅, DVD, 웨딩카, 폐백 등)"},{"id":"vendor-11","name":"담당자 칭찬과 추천","url":"http://guide.directwed.co.kr/main/detail?idx=11&ridx=4","normal":2000,"best":null,"count":"품목당 1회","board":"담당자 칭찬과 추천","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=126&search.boardtype=L","label":"담당자 칭찬과 추천","sections":[{"title":"규정","rules":["후기 글 제목에 정확한 업체명 작성 바랍니다(플래너 칭찬의 경우 다이렉트결혼준비 를 업체명으로 작성해주세요).","여러가지 제휴업체 품목을 상담, 진행하면서 만난 담당자분의 칭찬추천 내용을 올려주세요.","품목구분 : 다이렉트결혼준비 담당자(플래너), 웨딩홀(섭외포함), 스튜디오, 드레스(헬퍼포함), 헤어메이크업, 허니문, 예물, 예복, 한복, 가전, 웨딩카, 폐백, 부케, 축가연주주례사회, 본식사진, DVD","본식 당일 이용하시는 업체 (웨딩카, 폐백, 부케, 축가연주주례사회, 본식사진, DVD)의 신청 목록은 본식일 이후 생성됩니다.","품목당 1회만 적립 가능합니다.","특별한 양식 제한은 없으나 너무 무성의한 내용으로 판단되는 경우 거절 가능합니다.","혼수인증업체는 적립이 불가합니다.","다이렉트를 통해 제휴 업체에서 계약하신 경우에만 적립 가능합니다. 계약 확인은 계약일로 부터 최대 4주 이후에 신청해 주세요. 계약 확인이 불가능할 경우 거절 처리될 수 있습니다. (가전은 설치 이후 적립 가능합니다.)","토탈스튜디오의 경우 스튜디오/드레스/메이크업 품목 별로 각 1회씩 적립 가능합니다."]},{"title":"신청방법","rules":["위 규정에 맞추어 카페 내 [담당자 칭찬과 추천] 게시판에 글을 등록한 후 포인트를 신청하시면 됩니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"후기 글 제목에 정확한 업체명 작성 바랍니다(플래너 칭찬의 경우 다이렉트결혼준비 를 업체명으로 작성해주세요)."},{"id":"vendor-12","name":"내 웨딩사진 자랑하기","url":"http://guide.directwed.co.kr/main/detail?idx=12&ridx=4","normal":30000,"best":null,"count":"1회","board":"내 웨딩사진 자랑하기","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=170&search.boardtype=I","label":"내 웨딩사진 자랑하기","sections":[{"title":"규정","rules":["본인의 스튜디오촬영 원본 또는 수정본 사진을 올려주세요.","스드메 업체 모두 다이렉트결혼준비를 통해 진행한 제휴업체여야 합니다.","스드메 업체명, 구성을 제목 및 최상단에 기입해 주세요. (토탈일 경우 토탈이라고 표시)","사진은 최소 10장 이상, 사진을 올릴 때에는 사진의 드레스/메이크업이 식별가능한 크기(960px 권장)로 올려주세요.","간략한 사진 및 컨셉에 대한 설명, 후기를 100자 이상 기입, 해시태그 5개 이상 작성해주세요.","본 사진은 다이렉트결혼준비 공식 인스타그램 및 온라인박람회 사이트에 게시될 수 있습니다. 이에 동의하셔야만 포인트 신청이 가능합니다.","모자이크, 블러, 별표, 하트표 등 얼굴 가리는 경우 적립 불가합니다.","원본/수정본 동일한 사진일 시 1장으로 카운트 됩니다.","보시는 분들에게 도움이 되기 위해 지나치게 비슷해 보이는 사진은 거절될 수 있습니다.","작가 외 지인, 이모님이 찍어준 사진 적립 불가 합니다.","원본/수정본 사진으로만 10장 이상 게시하셔야 합니다."]},{"title":"신청방법","rules":["위 규정에 맞추어 카페 내 [내 웨딩사진 자랑하기] 게시판에 글을 등록한 후 포인트를 신청하시면 됩니다."]},{"title":"자주 묻는 질문","rules":["Q: 우리 촬영했어요 게시판 포인트와 중복으로 적립 가능한가요?","A: 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"본인의 스튜디오촬영 원본 또는 수정본 사진을 올려주세요."},{"id":"vendor-25","name":"다이렉트 상담방문","url":"http://guide.directwed.co.kr/main/detail?idx=25&ridx=4","normal":5000,"best":10000,"count":"1회","board":"업체후기(다이렉트)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=134&search.boardtype=L","label":"후기 - 다이렉트방문","sections":[{"title":"규정","rules":["다이렉트결혼준비 담당자(플래너)와 스드메상담, 계약한 내용 위주로 후기를 작성해주세요.","박람회(혼수상담)에서 상담받은 후기는 [박람회 후기] 에 작성해 주세요.","다이렉트 상담방문 후기는 지정된 위치 (카페 - 업체후기(다이렉트) 게시판)에 작성해주셔야 합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트결혼준비 담당자(플래너)와 스드메상담, 계약한 내용 위주로 후기를 작성해주세요."},{"id":"vendor-26","name":"온라인박람회 체험/이용후기","url":"http://guide.directwed.co.kr/main/detail?idx=26&ridx=4","normal":5000,"best":null,"count":"1회","board":"후기(온라인박람회)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=139&search.boardtype=L","label":"다이렉트웨딩 온라인박람회 체험/이용 후기","sections":[{"title":"규정","rules":["다이렉트웨딩 온라인박람회 체험 이용후기를 작성해주세요.","다이렉트웨딩 온라인박람회 체험 이용후기는 지정된 위치 (카페 - 후기(온라인박람회) 게시판)에 작성해주셔야 합니다.","사이트 캡쳐사진 1장 첨부 필수이며 글자수는 제한 없습니다. 그러나, 지나치게 내용이 부실한 경우 포인트 지급이 거절될 수 있습니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트웨딩 온라인박람회 체험 이용후기를 작성해주세요."},{"id":"vendor-27","name":"이달의 가전 핫딜매장 상담 견적 후기","url":"http://guide.directwed.co.kr/main/detail?idx=27&ridx=4","normal":10000,"best":null,"count":"1회","board":"후기(가전)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=280&search.boardtype=L","label":"이달의 가전 핫딜매장 상담 견적 후기","sections":[{"title":"제목 규정","rules":["다녀온 매장명, 업체명을 반드시 포함"]},{"title":"후기 작성 규정","rules":["공백, 특수문자 제외 500자 이상, 가전과 관련된 해시태그 5개 이상, 방문한 매장사진 등 사진 3장 이상","가전예약센터 예약과정, 매장 방문 및 상담 과정을 작성해주세요","후기 내 가전예약센터 링크 (http://elec.directwed.co.kr ) 언급 필수","인증업체 (하이마트 포함)는 적립이 불가 합니다."]},{"title":"유의사항","rules":["가전 매장의 경우 매월 행사/혜택이 변경되므로 방문후 시간이 너무 많이 지난 경우 후기 견적 정보, 내용이 달라져 컴플레인이 발생할 수 있습니다. 가능한 방문 후 1개월 이내 후기를 작성해 주시기 바랍니다. (방문 신청일 기준 60일 경과 시 승인 불가 합니다. 실제 방문일이 아닌 가전예약센터에서 신청한 방문 예정일 기준입니다.)","아직 신혼가전을 구매하지 않으신 분들을 위한 후기 이벤트입니다. 이미 가전을 구매하셨으나 후기 포인트 적립만을 위한 방문 및 후기 작성시 포인트 적립이 거절됩니다. (본식 지난 회원, 삼성LG 전산 통해 가전계약여부가 확인될 경우 승인거절)","가전예약센터 예약 후 방문한 분을 대상으로한 후기이며, 예약 내역이 없이 방문한 건에 대해서는 포인트 적립 불가 합니다.","최초 1회만 적립 가능합니다.","방문 당일 예약하시는 경우 적립 불가합니다.","단순 포인트 적립 목적 상담일 시 승인 거절됩니다. 신혼집/입주일이 미정일 경우 포인트 적립은 불가하며, 업체에 상담 내역 확인 후 최대 14일 이내 포인트 처리 됩니다.","카카오톡 채널 상담으로 예약한 매장은 적립 불가 합니다.","이미 신혼집 가전을 구매한 경우 이달의 핫딜매장 후기와 중복 적립 불가할 수 있습니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다녀온 매장명, 업체명을 반드시 포함"},{"id":"vendor-29","name":"웨딩홀","url":"http://guide.directwed.co.kr/main/detail?idx=29&ridx=4","normal":5000,"best":10000,"count":"주제별 1회 (총 4개 주제)","board":"업체후기(웨딩홀)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=147&search.boardtype=L","label":"후기 - 웨딩홀(예식장, 결혼식장)","sections":[{"title":"규정","rules":["다이렉트결혼준비를 통해 섭외, 계약한 웨딩홀 후기를 작성해 주세요.\n단, 하객수 200명 미만인 경우 웨딩홀에서 받는 광고마케팅비용 유무에 따라 후기포인트 지급이 불가능할 수 있습니다.","아래 주제들에 대해 작성 가능하며 각 주제별 1회만 적립 가능합니다. 주제별 상세요건을 꼭 확인해주세요.","기존 타 컨설팅 혹은 개인 상담시에는 동일 웨딩홀은 다이렉트를 통해 계약이 불가능합니다.","웨딩홀 후기는 지정된 위치 (카페 - 업체후기(웨딩홀) 게시판)에 작성해주셔야 합니다.","계약 확인이 필요한 후기는 업체 확인 후 적립 가능하니 계약일로부터 최대 4주 이후에 신청해주세요. 계약 확인이 불가할 시 거절 처리 될 수 있습니다."]},{"title":"제목 및 내용 상세규정","rules":["게시글 내에 블로그 URL을 기재하는 경우 승인이 거절처리되며 게시글은 삭제처리될 수 있습니다."]}],"groups":[],"topics":[{"name":"웨딩홀 투어","desc":"• 다이렉트를 통해 계약한 웨딩홀이 있는 경우에만 다이렉트를 통한 웨딩홀 투어 적립 가능(다이렉트 통해 A,B,C 웨딩홀 투어 후 A 웨딩홀 계약시, B,C 웨딩홀 투어 후기도 적립 가능)\n• 웨딩홀 시식후기는 적립 불가\n• 총 2건 적립 가능"},{"name":"웨딩홀 계약","desc":"• 다이렉트를 통한 계약건만 적립 가능\n• 1건만 적립 가능"},{"name":"본식날 웨딩홀","desc":"• 다이렉트를 통한 계약건만 적립 가능\n• 본식일 이후 작성 가능"},{"name":"신랑이 본 예식 당일","desc":"• 예식 당일 경험을 신랑 본인이 직접 작성해 주세요. 신부가 관찰한 신랑 후기 형식의 게시글은 적립이 불가합니다.\n• (신랑 대기실, 신랑이 본 예식 진행, 하객 반응, 신랑이 느낀 감동 등 신랑 관점의 내용이 반드시 포함되어야 합니다.)"}],"imgs":0,"hint":"다이렉트결혼준비를 통해 섭외, 계약한 웨딩홀 후기를 작성해 주세요. 단, 하객수 200명 미만인 경우 웨딩홀에서 받는 광고마케팅비용 유무에 따라 후기포인트 지급이"},{"id":"vendor-30","name":"스튜디오","url":"http://guide.directwed.co.kr/main/detail?idx=30&ridx=4","normal":5000,"best":10000,"count":"주제별 1회 (총 4개 주제)","board":"업체후기(스튜디오)","boardUrl":"https://cafe.naver.com/f-e/cafes/25228091/menus/41?viewType=I","label":"후기 - 스튜디오(웨딩촬영)","sections":[{"title":"규정","rules":["다이렉트웨딩을 통해 계약 진행한 스튜디오 후기를 작성해 주세요.","아래 주제들에 대해 작성 가능하며 각 주제별 1회만 적립 가능합니다. 주제별 상세요건을 꼭 확인해주세요."]}],"groups":[],"topics":[{"name":"촬영 후기","desc":"• 신랑, 신부님이 촬영 중인 모습 사진만 가능\n•"},{"name":"촬영 셀렉","desc":"• 이메일, 홈셀렉 후기 작성가능\n• 모니터 촬영본 사진 인정"},{"name":"앨범 수령","desc":"• 완성된 앨범을 수령받은 후기\n• (직접수령, 배송 등)\n우수후기는 앨범 수령 사진 3장 이상 첨부"},{"name":"신랑이 본 촬영 당일","desc":"• 촬영 당일 경험을 신랑 본인이 직접 작성해 주세요. 신부가 관찰한 신랑 후기 형식의 게시글은 적립이 불가합니다.\n• (대기 시간, 촬영 분위기, 신부 반응, 신랑이 느낀 점 등 신랑 관점의 내용이 반드시 포함되어야 합니다.)"}],"imgs":0,"hint":"다이렉트웨딩을 통해 계약 진행한 스튜디오 후기를 작성해 주세요."},{"id":"vendor-32","name":"웨딩드레스","url":"http://guide.directwed.co.kr/main/detail?idx=32&ridx=4","normal":5000,"best":10000,"count":"주제별 1회 (총 7개주제)","board":"업체후기(드레스)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=157&search.boardtype=L","label":"후기 - 웨딩드레스","sections":[{"title":"규정","rules":["다이렉트웨딩을 통해 계약 진행한 웨딩드레스 후기를 작성해 주세요.","아래 주제들에 대해 작성 가능하며 각 주제별 1회만 적립 가능합니다. 주제별 상세요건을 꼭 확인해주세요.","드레스투어의 경우 토탈스튜디오 내에 있는 드레스샵투어 후기는 적립이 불가능합니다.","웨딩드레스 후기는 지정된 위치 (카페 - 업체후기(드레스) 게시판)에 작성해주셔야 합니다.","투어 후기는 최대 2건 적립이 가능합니다. 자세한 내용은 카페 공지글을 참고 바랍니다.https://cafe.naver.com/directwedding/1794288"]},{"title":"제목 및 내용 상세규정","rules":["게시글 내에 블로그 URL을 기재하는 경우 승인이 거절처리되며 게시글은 삭제처리될 수 있습니다."]}],"groups":[],"topics":[{"name":"드레스투어","desc":"• 지정으로 업체 한곳만 투어시 적립불가\n• 토탈스튜디오 내 드레스투어 적립 불가\n• 다이렉트를 통해 계약한 드레스업체가 있는 경우에만 다이렉트를 통한 드레스 투어 적립 가능 (다이렉트 통해 A,B,C 드레스 업체 투어 후 A 드레스업체 계약 시, B,C 드레스 업체 투어 후기도 적립 가능)\n• 총 2건 적립 가능"},{"name":"촬영가봉","desc":"•"},{"name":"본식가봉","desc":"•"},{"name":"촬영당일드레스","desc":"• 드레스입고 촬영진행한 사진 3장이상 필수"},{"name":"본식당일드레스","desc":"• 본식 당일사진 3장 이상 게시"},{"name":"드레스헬퍼","desc":"• 리허설/본식 중 1회만 적립 가능"},{"name":"신랑이 본 드레스 투어","desc":"• 드레스 투어 동행 경험을 신랑 본인이 직접 작성해 주세요. 신부가 관찰한 신랑 후기 형식의 게시글은 적립이 불가합니다.\n• (신랑이 고른 드레스 스타일, 실제 반응, 함께 비교한 기준, 동행하며 느낀 점 등이 반드시 포함되어야 합니다.)"}],"imgs":0,"hint":"다이렉트웨딩을 통해 계약 진행한 웨딩드레스 후기를 작성해 주세요."},{"id":"vendor-33","name":"메이크업","url":"http://guide.directwed.co.kr/main/detail?idx=33&ridx=4","normal":5000,"best":10000,"count":"주제별 1회 (총 8개주제)","board":"업체후기(메이크업)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=158&search.boardtype=L","label":"후기 - 메이크업","sections":[{"title":"규정","rules":["다이렉트웨딩을 통해 계약 진행한 메이크업 후기를 작성해 주세요.","아래 주제들에 대해 작성 가능하며 각 주제별 1회만 적립 가능합니다. 주제별 상세요건을 꼭 확인해주세요.","메이크업 후기는 지정된 위치 (카페 - 업체후기(메이크업) 게시판)에 작성해주셔야 합니다."]}],"groups":[],"topics":[{"name":"상담 및 계약후기","desc":"•"},{"name":"촬영 메이크업","desc":"• 촬영과 관련된 사진 3장 이상\n• (샵내외부 및 메이크업 제품 사진 1장까지만)"},{"name":"촬영 헤어","desc":"• 촬영과 관련된 사진 3장 이상\n• (샵내외부 및 메이크업 제품 사진 1장까지만)"},{"name":"촬영날 신랑","desc":"• 촬영과 관련된 사진 3장 이상\n• (샵내외부 및 메이크업 제품 사진 1장까지만)"},{"name":"본식 메이크업","desc":"• 본식 당일 사진 3장 이상 게시\n• (샵내외부 및 메이크업 제품 사진 1장까지만)"},{"name":"본식 헤어","desc":"• 본식 당일 사진 3장 이상 게시\n• (샵내외부 및 메이크업 제품 사진 1장까지만)"},{"name":"혼주 메이크업","desc":"• 본식 당일 사진 3장 이상 게시\n• (샵내외부 및 메이크업 제품 사진 1장까지만)"},{"name":"본식날 신랑","desc":"• 본식 당일 사진 3장 이상 게시\n• (샵내외부 및 메이크업 제품 사진 1장까지만)"}],"imgs":0,"hint":"다이렉트웨딩을 통해 계약 진행한 메이크업 후기를 작성해 주세요."},{"id":"vendor-34","name":"본식사진","url":"http://guide.directwed.co.kr/main/detail?idx=34&ridx=4","normal":5000,"best":10000,"count":"주제별 1회 (총 2개주제)","board":"업체후기(웨딩통합)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=135&search.boardtype=L","label":"후기 - 본식사진","sections":[{"title":"규정","rules":["다이렉트웨딩을 통해 계약 진행한 본식사진 후기를 작성해 주세요.","아래 주제들에 대해 작성 가능하며 각 주제별 1회만 적립 가능합니다. 주제별 상세요건을 꼭 확인해주세요.","본식사진 후기는 지정된 위치 (카페 - 업체후기(웨딩통합) 게시판)에 작성해주셔야 합니다.","부케, 폐백, 본식사진. 축하연주. 웨딩카, DVD 등 예식 당일 이용 품목은 본식 이후 작성한 후기만 적립이 가능합니다."]}],"groups":[],"topics":[{"name":"촬영","desc":"•"},{"name":"앨범수령","desc":"•"}],"imgs":0,"hint":"다이렉트웨딩을 통해 계약 진행한 본식사진 후기를 작성해 주세요."},{"id":"vendor-35","name":"한복","url":"http://guide.directwed.co.kr/main/detail?idx=35&ridx=4","normal":5000,"best":10000,"count":"주제별 1회 (총 5개주제)","board":"업체후기(혼수)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=136&search.boardtype=L","label":"후기 - 한복","sections":[{"title":"규정","rules":["다이렉트웨딩을 통해 계약 진행한 한복 후기를 작성해 주세요.","아래 주제들에 대해 작성 가능하며 각 주제별 1회만 적립 가능합니다. 주제별 상세요건을 꼭 확인해주세요.","한복 후기는 지정된 위치 (카페 - 업체후기(혼수) 게시판)에 작성해주셔야 합니다.","토탈스튜디오, 드레스샵 연계 한복은 적립 불가, 제휴 한복업체 후기만 적립 가능","계약 확인이 필요한 후기는 업체 확인 후 적립 가능하니 계약일로부터 최대 4주 이후에 신청해주세요. 계약 확인이 불가할 시 거절 처리 될 수 있습니다."]}],"groups":[],"topics":[{"name":"상담/계약","desc":"• 상담만 받은 경우 적립 불가, 정계약 했을 시 적립 가능"},{"name":"한복 가봉","desc":"•"},{"name":"촬영 한복","desc":"• 촬영 당일 한복 입고 촬영 진행한 사진 3장 이상 (가봉, 매장사진 불가)"},{"name":"결혼식 한복","desc":"• 결혼식 당일에 찍은 사진 3장 이상 게시"},{"name":"본식당일 혼주한복","desc":"•"}],"imgs":0,"hint":"다이렉트웨딩을 통해 계약 진행한 한복 후기를 작성해 주세요."},{"id":"vendor-36","name":"예물","url":"http://guide.directwed.co.kr/main/detail?idx=36&ridx=4","normal":5000,"best":10000,"count":"주제별 1회 (총 3개주제)","board":"업체후기(혼수)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=136&search.boardtype=L","label":"후기 - 예물(결혼반지, 웨딩밴드, 웨딩링 등)","sections":[{"title":"규정","rules":["다이렉트웨딩을 통해 계약 진행한 예물 후기를 작성해 주세요.","아래 주제들에 대해 작성 가능하며 각 주제별 1회만 적립 가능합니다. 주제별 상세요건을 꼭 확인해주세요.","예물 후기는 지정된 위치 (카페 - 업체후기(혼수) 게시판)에 작성해주셔야 합니다.","계약 확인이 필요한 후기는 업체 확인 후 적립 가능하니 계약일로부터 최대 4주 이후에 신청해주세요. 계약 확인이 불가할 시 거절 처리 될 수 있습니다."]},{"title":"제목 및 내용 상세규정","rules":["게시글 내에 블로그 URL을 기재하는 경우 승인이 거절처리되며 게시글은 삭제처리될 수 있습니다."]}],"groups":[],"topics":[{"name":"상담/계약","desc":"• 업체매장에 직접 방문해 상담계약해야 함\n• 상담만 받은 경우 적립 불가, 정계약 했을 시 적립 가능"},{"name":"예물후기","desc":"• 실제 수령한 사진, 후기\n• 우수후기는 실제 수령한 제품 사진 3장 이상 첨부"},{"name":"예물시계","desc":"• 다이렉트 제휴업체 통한 계약만 적립가능\n• (실제 수령한 사진, 후기)\n• 우수후기는 실제 수령한 제품 사진 3장 이상 첨부"},{"name":"프로포즈링","desc":"• 다이렉트 제휴업체 통한 계약만 적립가능\n• (실제 수령한 사진, 후기)\n• 예물과 동일한 업체에서 구매한 프로포즈링은 적립 불가\n• 우수후기는 실제 수령한 제품 사진 3장 이상 첨부"}],"imgs":0,"hint":"다이렉트웨딩을 통해 계약 진행한 예물 후기를 작성해 주세요."},{"id":"vendor-37","name":"예복","url":"http://guide.directwed.co.kr/main/detail?idx=37&ridx=4","normal":5000,"best":10000,"count":"주제별 1회 (총 5개주제)","board":"업체후기(혼수)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=136&search.boardtype=L","label":"후기 - 예복(남자예복, 맞춤정장)","sections":[{"title":"규정","rules":["다이렉트웨딩을 통해 계약 진행한 예복 후기를 작성해 주세요.","아래 주제들에 대해 작성 가능하며 각 주제별 1회만 적립 가능합니다. 주제별 상세요건을 꼭 확인해주세요.","예복 후기는 지정된 위치 (카페 - 업체후기(혼수) 게시판)에 작성해주셔야 합니다.","토탈스튜디오, 드레스샵 연계 예복은 적립 불가, 제휴 예복업체 후기만 적립 가능","계약 확인이 필요한 후기는 업체 확인 후 적립 가능하니 계약일로부터 최대 4주 이후에 신청해주세요. 계약 확인이 불가할 시 거절 처리 될 수 있습니다."]}],"groups":[],"topics":[{"name":"상담/계약","desc":"• 업체 매장에 직접 방문해야 함\n• (다이렉트를 통한 업체 직접 방문만 적립 가능)\n• 상담만 받은 경우 적립 불가, 정계약 했을 시 적립 가능"},{"name":"가봉","desc":"• 우수후기는 가봉중인 신랑님 사진 2장 이상 첨부"},{"name":"결혼식 예복","desc":"• 결혼식 당일에 찍은 사진 3장 이상 게시"},{"name":"촬영날 예복","desc":"• 촬영 당일 예복 입고 촬영 진행한 사진 3장 이상\n• (가봉, 매장사진 적립 불가)"},{"name":"결혼식 혼주 예복","desc":"• 결혼식 당일에 찍은 사진 3장 이상 게시"}],"imgs":0,"hint":"다이렉트웨딩을 통해 계약 진행한 예복 후기를 작성해 주세요."},{"id":"vendor-38","name":"허니문","url":"http://guide.directwed.co.kr/main/detail?idx=38&ridx=4","normal":5000,"best":10000,"count":"주제별 1회 (총 4개주제)","board":"업체후기(혼수)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=136&search.boardtype=L","label":"후기 - 허니문(신혼여행)","sections":[{"title":"규정","rules":["다이렉트웨딩을 통해 계약 진행한 허니문 후기를 작성해 주세요.","아래 주제들에 대해 작성 가능하며 각 주제별 1회만 적립 가능합니다. 주제별 상세요건을 꼭 확인해주세요.","허니문 후기는 지정된 위치 (카페 - 업체후기(혼수) 게시판)에 작성해주셔야 합니다.","계약 확인이 필요한 후기는 업체 확인 후 적립 가능하니 계약일로부터 최대 4주 이후에 신청해주세요. 계약 확인이 불가할 시 거절 처리 될 수 있습니다.","지역에 따라 포인트 적립이 불가할 수 있으니 사전에 허니문 계약 담당자에게 확인 부탁 드립니다."]}],"groups":[],"topics":[{"name":"상담/계약","desc":"• 상담만 받은 경우 적립 불가, 정계약 했을 시 적립 가능"},{"name":"허니문 후기","desc":"• 다이렉트를 통한 계약한 계약만 적립 가능\n• 본식 이후 작성 가능"},{"name":"허니문 숙소","desc":"• 다이렉트를 통한 계약한 계약만 적립 가능\n• 본식 이후 작성 가능"},{"name":"허니문 항공","desc":"• 다이렉트를 통한 계약한 계약만 적립 가능\n• 본식 이후 작성 가능"}],"imgs":0,"hint":"다이렉트웨딩을 통해 계약 진행한 허니문 후기를 작성해 주세요."},{"id":"vendor-40","name":"부케","url":"http://guide.directwed.co.kr/main/detail?idx=40&ridx=4","normal":5000,"best":10000,"count":"1회","board":"업체후기(웨딩통합)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=135&search.boardtype=L","label":"후기 - 부케","sections":[{"title":"규정","rules":["다이렉트웨딩을 통해 계약 진행한 부케 후기를 작성해 주세요.","부케 후기는 지정된 위치 (카페 - 업체후기(웨딩통합) 게시판)에 작성해주셔야 합니다.","부케, 폐백, 본식사진. 축하연주. 웨딩카, DVD 등 예식 당일 이용 품목은 본식 이후 작성한 후기만 적립이 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트웨딩을 통해 계약 진행한 부케 후기를 작성해 주세요."},{"id":"vendor-41","name":"폐백","url":"http://guide.directwed.co.kr/main/detail?idx=41&ridx=4","normal":5000,"best":10000,"count":"1회","board":"업체후기(웨딩통합)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=135&search.boardtype=L","label":"후기 - 폐백","sections":[{"title":"규정","rules":["다이렉트웨딩을 통해 계약 진행한 폐백 후기를 작성해 주세요. (시식후기 적립불가)","폐백 후기는 지정된 위치 (카페 - 업체후기(웨딩통합) 게시판)에 작성해주셔야 합니다.","부케, 폐백, 본식사진. 축하연주. 웨딩카, DVD 등 예식 당일 이용 품목은 본식 이후 작성한 후기만 적립이 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트웨딩을 통해 계약 진행한 폐백 후기를 작성해 주세요. (시식후기 적립불가)"},{"id":"vendor-43","name":"웨딩카","url":"http://guide.directwed.co.kr/main/detail?idx=43&ridx=4","normal":5000,"best":10000,"count":"1회","board":"업체후기(웨딩통합)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=135&search.boardtype=L","label":"후기 - 웨딩카","sections":[{"title":"규정","rules":["다이렉트웨딩을 통해 계약 진행한 웨딩카 후기를 작성해 주세요.","웨딩카 후기는 지정된 위치 (카페 - 업체후기(웨딩통합) 게시판)에 작성해주셔야 합니다.","부케, 폐백, 본식사진. 축하연주. 웨딩카, DVD 등 예식 당일 이용 품목은 본식 이후 작성한 후기만 적립이 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트웨딩을 통해 계약 진행한 웨딩카 후기를 작성해 주세요."},{"id":"vendor-44","name":"DVD","url":"http://guide.directwed.co.kr/main/detail?idx=44&ridx=4","normal":5000,"best":10000,"count":"1회","board":"업체후기(웨딩통합)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=135&search.boardtype=L","label":"후기 - DVD","sections":[{"title":"규정","rules":["다이렉트웨딩을 통해 계약 진행한 DVD 후기를 작성해 주세요.","DVD 후기는 지정된 위치 (카페 - 업체후기(웨딩통합) 게시판)에 작성해주셔야 합니다.","부케, 폐백, 본식사진. 축하연주. 웨딩카, DVD 등 예식 당일 이용 품목은 본식 이후 작성한 후기만 적립이 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트웨딩을 통해 계약 진행한 DVD 후기를 작성해 주세요."},{"id":"vendor-45","name":"축가주례사회","url":"http://guide.directwed.co.kr/main/detail?idx=45&ridx=4","normal":5000,"best":10000,"count":"1회","board":"업체후기(웨딩통합)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=135&search.boardtype=L","label":"후기 - 축가주례사회","sections":[{"title":"규정","rules":["다이렉트웨딩을 통해 계약 진행한 축가주례사회 후기를 작성해 주세요.","축가주례사회 후기는 지정된 위치 (카페 - 업체후기(웨딩통합) 게시판)에 작성해주셔야 합니다.","부케, 폐백, 본식사진. 축가주례사회. 웨딩카, DVD 등 예식 당일 이용 품목은 본식 이후 작성한 후기만 적립이 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트웨딩을 통해 계약 진행한 축가주례사회 후기를 작성해 주세요."},{"id":"vendor-46","name":"가전","url":"http://guide.directwed.co.kr/main/detail?idx=46&ridx=4","normal":5000,"best":10000,"count":"주제별 1회 (총 2개주제)","board":"후기(가전)","boardUrl":"https://cafe.naver.com/directwedding?iframe_url=/ArticleList.nhn%3Fsearch.clubid=25228091%26search.menuid=280","label":"후기 - 가전","sections":[{"title":"규정","rules":["다이렉트결혼준비를 통해 계약 진행한 가전 후기를 작성해 주세요.","아래 주제들에 대해 작성 가능하며 각 주제별 1회만 적립 가능합니다. 주제별 상세요건을 꼭 확인해주세요.","가전은 수령 전 취소가 가능하므로 상담/계약 후기도 설치 이후 신청하셔야 승인 가능합니다.","방문 당일 예약일 시 적립 불가 합니다.","다이렉트결혼준비 신혼가전예약센터, 카카오톡 채널을 통한 계약만 적립 가능합니다. (다이렉트를 통하지 않은 계약은 적립 불가)","가전 후기는 지정된 위치 (카페 - 후기(가전)게시판에 작성해주셔야 합니다.","가전 제휴업체 및 혜택 안내, 예약은 다이렉트결혼준비 가전 신혼가전예약센터를 통해 하실 수 있습니다. https://wedding.oopy.io/elec","임직원, 군인, 공무원, 입주, 이사 등 웨딩 고객이 아닌 경로로 계약 시 포인트 적립은 불가 합니다.","신혼가전예약센터 예약한 성함/전화번호와 매장에서 계약한 성함/전화번호가 불일치 할 시 계약 여부 조회가 불가하여 포인트 적립이 불가 합니다. 반드시 가신혼가전예약센터 예약하신 동일한 정보로 계약 부탁드립니다. 만약 어떤 분 명의로 계약할지 확실하지 않은 상황이라면 신랑/신부 모두 예약해 두실 것을 추천드립니다.","신혼가전예약센터 예약 시 예약자 정보(성함, 전화번호) 오기재로 인한 불이익은 다이렉트결혼준비에서 책임지지 않습니다.","LG전자 베스트샵 : 신혼가전예약센터 최초 예약일로 부터 6개월 경과 시 전산에서 조회가 불가하여 다이렉트 통한 계약이어도 포인트 적립이 불가 합니다. 다이렉트가 아닌 타컨설팅을 통해 예약한 내역이 있을 경우 포인트 적립은 불가 합니다.\nLG전자 베스트샵은 예약자분의 카카오톡으로 매장 추가 예약을 요청드릴 수 있으며, 예약 내역 없을 시 포인트 적립은 불가 합니다. ※자세한 내용은 가전 매장 방문 시 담당자에게 문의하시거나, 가전예약센터 1:1 문의로 연락주시기 바랍니다.\n계약 시 (웨딩업체연결경로)가 적용된 계약이어야 합니다. (매장 직원에게 적용 요청 하실 수 있습니다.)","삼성스토어 신혼가전예약센터 최초 예약일로 부터 4개월 경과 시 전산에서 조회가 불가하여 다이렉트 통한 계약이어도 포인트 지급이 불가 합니다.","삼성스토어 : 신혼가전예약센터 예약 시 기재한 전화번호로 쿠폰 자동 발급 처리 됩니다. (매장 직원에게 조회/적용 요청 하실 수 있습니다.)","PC, 노트북, 휴대폰, 웨어러불, 단품만 구매한 경우 포인트 적립이 불가 합니다.","예약일과 계약일이 30일 이상 차이 날 경우, 다이렉트 예약으로 인정되지 않아 적립이 불가합니다.","구독으로 구매한 경우, 대여 서비스에 해당되어 구매로 인정되지 않아 포인트 적립이 불가 합니다.","최종 구매 금액 500만원 미만 구매 시 포인트 적립 불가 합니다."]}],"groups":[],"topics":[{"name":"상담/계약","desc":"• 다이렉트결혼준비 다이렉트 신혼집 예약센터/플래너를 통해\n• 삼성전자/LG전자 예약 후 방문/계약 시 적립 가능\n• (가전예약센터 바로가기)"},{"name":"설치/사용","desc":"• 다이렉트결혼준비 다이렉트 신혼집 예약센터/플래너를 통해\n• 삼성전자/LG전자 예약 후 방문/계약 시 적립 가능\n• (가전예약센터 바로가기)"}],"imgs":0,"hint":"다이렉트결혼준비를 통해 계약 진행한 가전 후기를 작성해 주세요."},{"id":"vendor-102","name":"예식완료 총후기&비용 정리","url":"http://guide.directwed.co.kr/main/detail?idx=102&ridx=4","normal":20000,"best":null,"count":"주제별 1회(총 2개주제)","board":"예식완료 후 총평가","boardUrl":"https://cafe.naver.com/directwedding?iframe_url=/ArticleList.nhn%3Fsearch.clubid=25228091%26search.menuid=350%26search.boardtype=L","label":"후기 - 예식완료 총후기&비용 정리","sections":[{"title":"규정","rules":["제목에는 결혼식비용, 결혼준비비용, 결혼식식대 관련 키워드가 자연스럽게 포함되어야 합니다.\n(예 : '예식완료 후 정리해본 항목별 실제 비용 내역' / '결혼식 식대와 보증인원 실제 진행 후기' 등)","본문에는 식대, 보증인원, 최종 정산 금액 등 실제 비용 정보가 반드시 포함되어야 합니다.","예식 종료 이후에만 작성 가능하며, 예식일 이전에는 신청이 불가합니다.","다이렉트 결혼준비를 통해 계약한 업체 후기만 적립 가능합니다.","글자 수 최소 500자 이상, 실제 촬영한 사진 3장 이상, 해시태그 5개 이상을 포함해야 합니다.","업체 사정에 따라 추후 내용은 변동될 수 있으며, 포인트악용 등 지속 불가능한 이슈 발생시 제도는 폐지될 수 있습니다."]}],"groups":[],"topics":[{"name":"웨딩홀","desc":"• 예식 당일 웨딩홀에 대한 후기 작성\n(신부대기실 도착부터 예식 진행, 정산까지)\n실제 식대 / 보증인원 대비 최종 정산 금액 포함하여 작성"},{"name":"결혼준비전체","desc":"• 다이렉트 첫 상담부터 예식 완료까지 전반적인 결혼준비 과정과 함께, 항목별 실제 비용 / 예상보다 비용이 컸던 항목 / 절약할 수 있었던 부분 등 결혼준비 총비용에 대한 내용을 포함하여 작성"}],"imgs":0,"hint":"제목에는 결혼식비용, 결혼준비비용, 결혼식식대 관련 키워드가 자연스럽게 포함되어야 합니다. (예 : '예식완료 후 정리해본 항목별 실제 비용 내역' / '결혼식 "},{"id":"vendor-106","name":"피부관리","url":"http://guide.directwed.co.kr/main/detail?idx=106&ridx=4","normal":5000,"best":10000,"count":"1회","board":"업체후기(혼수)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=136&search.boardtype=L","label":"후기 - 피부관리","sections":[{"title":"규정","rules":["다이렉트 웨딩을 통해 제휴 업체에서 계약 진행한 피부관리 후기를 작성해 주세요.","피부관리 품목의 경우 업체 후기, 인증 업체 후기 중복 적립 불가합니다.(1건만 적립 가능)","아래 주제들에 대해 작성 가능하며 각 주제별 1회만 적립 가능합니다. 주제별 상세요건을 꼭 확인해주세요.","계약 확인이 필요한 후기는 업체 확인 후 적립 가능하니 계약일로부터 최대 4주 이후에 신청해주세요. 계약 확인이 불가할 시 거절 처리될 수 있습니다.","정계약 하신 경우에만 적립 가능하며, 체험권 구매 후 진행한 후기는 적립 불가합니다."]},{"title":"제목 및 내용 상세규정","rules":["제목은 \"업체명 + 상담받았어요~\", \"업체명 + 본식 후기예요!\" 등 해당 업체명과 작성하신 후기 내용을 간략하게 작성해주시면 됩니다.","\"촬영후기입니다\", \"드레스후기\" 등의 지나치게 짧은 제목은 승인이 거절될 수 있습니다.","본인이 경험한 내용에 대해 후기 형태로 내용을 작성하셔야 합니다. 해당 업체의 이벤트 내용, 원단 설명 등 단순 정보 나열 또는 광고성 글은 승인이 거절될 수 있습니다."]}],"groups":[],"topics":[{"name":"피부관리 진행","desc":""}],"imgs":0,"hint":"다이렉트 웨딩을 통해 제휴 업체에서 계약 진행한 피부관리 후기를 작성해 주세요."},{"id":"vendor-109","name":"다이렉트 결혼준비 동행서비스 후기","url":"http://guide.directwed.co.kr/main/detail?idx=109&ridx=4","normal":5000,"best":null,"count":"1회","board":"업체후기(다이렉트)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=134&search.boardtype=L","label":"후기 - 다이렉트 동행서비스","sections":[{"title":"규정","rules":["다이렉트 결혼준비 담당자(플래너)와 동행하여 방문하신 위주로 후기를 작성해 주세요.","글자 수 300자 이상(ㅋ,ㅎ,! 등의 특수문자, 공백, 이모티콘, 스티커 제외), 직접 촬영한 업체 사진 3장 이상 필수","다이렉트 플래너가 사진에 나오지 않아도 되며, 함께 방문한 업체 사진으로 올려주세요."]},{"title":"제목 및 내용 상세규정","rules":["제목은 다이렉트 플래너와 동행한 업체명을 필수로 기재하여 작성해 주세요.(예 : [업체명] 드레스샵 다이렉트 플래너 동행 서비스)","\"촬영후기입니다\", \"드레스후기\" 등의 지나치게 짧은 제목은 승인이 거절될 수 있습니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트 결혼준비 담당자(플래너)와 동행하여 방문하신 위주로 후기를 작성해 주세요."},{"id":"vendor-116","name":"신혼 혼수","url":"http://guide.directwed.co.kr/main/detail?idx=116&ridx=4","normal":5000,"best":null,"count":"주제별 1회","board":"후기(신혼집)","boardUrl":"https://cafe.naver.com/directwedding?iframe_url=/ArticleList.nhn%3Fsearch.clubid=25228091%26search.menuid=328%26search.boardtype=L","label":"후기 - 신혼혼수","sections":[{"title":"규정","rules":["다이렉트 신혼집 예약센터 또는 플래너를 통해 계약하신 제휴 업체의 후기만 적립 가능 합니다. (제휴 업체 자세히보기 : https://wedding.oopy.io/house)","오늘의집 제휴는 별도 캐시백 혜택으로 운영되며, 신혼혼수 후기 포인트 적립 대상에는 포함되지 않습니다.","진행 완료 후 60일 이후에 포인트 신청 부탁드립니다.","미리 후기 작성은 가능하나, 60일 이전 신청 시 계약 확인 불가로 거절될 수 있습니다.","예약자 정보(성함, 연락처)와 계약자 정보가 일치하지 않을 경우, 계약 확인이 불가하여 적립 불가합니다.","글자수 최소 300자 이상, 실제 찍은 사진 1장 이상, 해쉬태그 5개 이상 작성 필수","제목에 업체명과 간략한 상품명/서비스명 기재 필수","신혼집 예약센터(https://wedding.oopy.io/house) 또는 다이렉트결혼준비 플래너를 통해 예약했다고 언급 필수","업체 사정에 따라 추후 내용은 변동될 수 있으며, 업체 사정으로 폐지될 수 있습니다."]}],"groups":[],"topics":[{"name":"가구","desc":"• 침대(매트리스), 옷장, 식탁, 책상 등"},{"name":"인터넷·TV","desc":"• 신혼집 인터넷, IPTV 설치 사용후기"},{"name":"렌탈","desc":"• 정수기, 비데, 공기청정기 등 설치 사용후기"},{"name":"인테리어","desc":"• 인테리어 공사 후기"},{"name":"입주청소","desc":"• 입주청소 후기"},{"name":"이사","desc":"• 이사진행 후기"},{"name":"결혼준비 신용카드","desc":"• 캡처본 사진 적립 가능"},{"name":"보험","desc":"• 캡처본 사진 적립 가능"},{"name":"주방용품","desc":"• 주방용품 구입, 사용후기"}],"imgs":0,"hint":"다이렉트 신혼집 예약센터 또는 플래너를 통해 계약하신 제휴 업체의 후기만 적립 가능 합니다. (제휴 업체 자세히보기 : https://wedding.oopy.io"},{"id":"vendor-117","name":"허니문 스냅","url":"http://guide.directwed.co.kr/main/detail?idx=117&ridx=4","normal":5000,"best":null,"count":"1회","board":"본식허니문리얼중계","boardUrl":"https://cafe.naver.com/f-e/cafes/25228091/menus/159?viewType=L","label":"후기 - 허니문 스냅","sections":[{"title":"제목 규정","rules":["예약번호 삽입 필수"]},{"title":"후기 작성 규정","rules":["공백, 특수문자 제외 500자 이상, 관련 사진 3장 이상","마이리얼트립을 통한 허니문 스냅 예약과정, 허니문 스냅 실제 이용 후기를 작성해주세요.","후기 내 다이렉트 전용 링크(https://myrealt.rip/Wy1T78) 언급 필수","이미 적립받으신 후기를 삭제하는 경우, 포인트는 회수 및 재적립 불가합니다."]},{"title":"유의사항","rules":["다이렉트 전용링크(https://cafe.naver.com/directwedding/8779491를 통해 마이리얼트립에 접속 후 예약/이용하신 분만 적립이 가능합니다.","포인트 신청 시, 마이리얼트립 예약ID를 기재해주세요.","포인트는 허니문 스냅 촬영 완료 및 후기가 작성된 후 1개월 이내 지급됩니다.","최초 1회만 적립 가능합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"예약번호 삽입 필수"}]},{"id":"prep","name":"결혼준비 후기","desc":"결혼을 앞두고 필요한 준비 과정에 대해 후기 작성 시 포인트 지급","items":[{"id":"prep-49","name":"프로포즈","url":"http://guide.directwed.co.kr/main/detail?idx=49&ridx=6","normal":5000,"best":10000,"count":"1회","board":"후기(프로포즈)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=148&search.boardtype=L","label":"후기 - 프로포즈","sections":[{"title":"규정","rules":["프로포즈 받거나 준비한 후기를 작성해 주세요.","프로포즈 후기는 지정된 위치 (카페 - 후기(프로포즈) 게시판)에 작성해주셔야 합니다."]},{"title":"제목 및 내용 상세규정","rules":["지나치게 짧은 제목이나 본문내용을 추측하기 힘든 의미없는 제목 등은 승인이 거절될 수 있습니다."]},{"title":"사진 상세규정","rules":["프로포즈링에 대한 사진만 있는 경우 적립이 불가합니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"프로포즈 받거나 준비한 후기를 작성해 주세요."},{"id":"prep-50","name":"상견례","url":"http://guide.directwed.co.kr/main/detail?idx=50&ridx=6","normal":5000,"best":10000,"count":"1회","board":"후기(상견례)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=149&search.boardtype=L","label":"후기 - 상견례","sections":[{"title":"규정","rules":["상견례 지역·식당 선정 과정, 비용 지불 방식, 당일 분위기 등에 대한 후기를 작성해 주세요.","상견례 후기는 지정된 위치 (카페 - 후기(상견례) 게시판)에 작성해주셔야 합니다.","양가첫인사선물 후기와 중복되는 사진이 포함될 수 있어 후기에 선물 사진, 선물 내용이 포함된 경우 적립은 불가합니다."]},{"title":"제목 및 내용 상세규정","rules":["제목에는 지역명과 상견례 진행한 업체명 (음식점, 호텔 등)을 기입해주세요."]},{"title":"사진 상세규정","rules":["외관, 셀카 등 불필요한 사진이 아닌 보시는 분들이 도움이 될 수 있도록 다양한 사진을 첨부해주세요 (품목과 직접적으로 관련없는 사진 적립 불가)"]}],"groups":[],"topics":[],"imgs":0,"hint":"상견례 지역·식당 선정 과정, 비용 지불 방식, 당일 분위기 등에 대한 후기를 작성해 주세요."},{"id":"prep-57","name":"인테리어","url":"http://guide.directwed.co.kr/main/detail?idx=57&ridx=6","normal":5000,"best":10000,"count":"주제별 1회 (총 2개주제)","board":"후기(인테리어)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=151&search.boardtype=L","label":"후기 - 인테리어","sections":[{"title":"규정","rules":["인테리어 후기를 아래 주제별로 작성해주세요.","인테리어 후기는 지정된 위치 (카페 - 후기(인테리어) 게시판)에 작성해주셔야 합니다."]},{"title":"제목 및 내용 상세규정","rules":["제목에 인테리어 업체 또는 소품의 회사명을 함께 기입해 주세요.","지나치게 짧은 제목이나 본문내용을 추측하기 힘든 의미없는 제목 등은 승인이 거절될 수 있습니다.","전반적인 인테리어 외 가전/가구에 대한 설명, 사진만 있는 경우 적립 불가합니다.","가전/가구는 인테리어소품으로 구분하지 않습니다. 비제휴 가전가구내용 있을경우 지급 거절됩니다."]},{"title":"사진 상세규정","rules":["소품 구매 후 실제 집에 배치한 사진으로 게시, 매장에서 찍은 사진만 있는 경우 적립 불가합니다."]}],"groups":[],"topics":[{"name":"인테리어 전후","desc":"• 신혼집 인테리어 전후 모습을 비교하여 어떤 인테리어를 했는지 설명"},{"name":"각종 인테리어 소품","desc":"• 화분, 전등, 액자 등 인테리어소품\n• (가구,가전,주방용품 제외)"}],"imgs":0,"hint":"인테리어 후기를 아래 주제별로 작성해주세요."},{"id":"prep-59","name":"예단후기","url":"http://guide.directwed.co.kr/main/detail?idx=59&ridx=6","normal":5000,"best":10000,"count":"주제별 1회 (총 2개주제)","board":"업체후기(웨딩통합)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=135&search.boardtype=L","label":"후기 - 예단","sections":[{"title":"규정","rules":["신혼집 관련 후기를 아래 주제별로 작성해주세요.","예단 후기는 지정된 위치 (카페 - 업체후기(웨딩통합) 게시판)에 작성해주셔야 합니다."]},{"title":"제목 및 내용 상세규정","rules":["지나치게 짧은 제목이나 본문내용을 추측하기 힘든 의미없는 제목 등은 승인이 거절될 수 있습니다."]}],"groups":[],"topics":[{"name":"예단선물+함","desc":"• 제휴업체가 있는 품목(이불 등) 내용은 제외한 선물내용, 함 전달 후기로만 작성"},{"name":"예단비 전달","desc":"• 제휴업체가 있는 품목(이불 등) 내용은 제외한 예단비(현금) 전달 후기로만 작성\n• 압화편지, 애교예단, 예단함 등 예단비(현금)외 사진은 적립 불가. 해당 사진은 예단선물+함 후기에 사용바랍니다."}],"imgs":0,"hint":"신혼집 관련 후기를 아래 주제별로 작성해주세요."},{"id":"prep-72","name":"양가 첫인사선물","url":"http://guide.directwed.co.kr/main/detail?idx=72&ridx=6","normal":5000,"best":10000,"count":"1회","board":"후기(상견례)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=149&search.boardtype=L","label":"후기 - 양가첫인사선물","sections":[{"title":"규정","rules":["다이렉트를 통해 혼수 인증업체에서 계약하신 후기를 작성해 주세요.","예비 시어머니, 시아버지, 장인어른, 장모님께 처음 인사드릴때 준비한 선물 후기를 작성해 주세요.","매장에 진열되어 있는 제품 사진, 매장에서 찍은 사진은 적립 불가합니다. 실제 선물 사진 3장 이상 게시 바랍니다.","양가 첫인사 선물 후기는 지정된 위치 (카페 - 후기(상견례) 게시판)에 작성해주셔야 합니다."]},{"title":"제목 및 내용 상세규정","rules":["지나치게 짧은 제목이나 본문내용을 추측하기 힘든 의미없는 제목 등은 승인이 거절될 수 있습니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"다이렉트를 통해 혼수 인증업체에서 계약하신 후기를 작성해 주세요."},{"id":"prep-98","name":"신혼집 랜선집들이","url":"http://guide.directwed.co.kr/main/detail?idx=98&ridx=6","normal":10000,"best":null,"count":"1회","board":"후기(인테리어)","boardUrl":"https://cafe.naver.com/directwedding?iframe_url=/ArticleList.nhn%3Fsearch.clubid=25228091%26search.menuid=151%26search.boardtype=L","label":"신혼집 랜선집들이","sections":[{"title":"규정","rules":["21년 11월 1일 이후 작성 게시글","글자수 300자 이상","실제 찍은 사진 10장 이상(현관, 방, 주방, 거실, 화장실 등 전체적인 집이 나오게/평면도 가능)","해쉬태그 5개 이상","기존 신혼집후기, 인테리어후기와 중복 내용, 사진은 사용불가","제목에는 '신혼집 랜선집들이' 단어를 반드시 포함해서 작성"]}],"groups":[],"topics":[],"imgs":0,"hint":"21년 11월 1일 이후 작성 게시글"},{"id":"prep-103","name":"타사와 비교한 다이렉트","url":"http://guide.directwed.co.kr/main/detail?idx=103&ridx=6","normal":10000,"best":null,"count":"1회","board":"타사와 비교한 다이렉트","boardUrl":"https://cafe.naver.com/directwedding?iframe_url=/ArticleList.nhn%3Fsearch.clubid=25228091%26search.menuid=351%26search.boardtype=L","label":"타사와비교한다이렉트","sections":[{"title":"규정","rules":["직접 상담·방문(박람회 상담 포함)한 업체와 다이렉트결혼준비를 비교한 후기만 작성합니다.","본문에 아래 4가지를 번호나 소제목으로 구분해 꼭 넣어 주세요. (1) 비교한 업체와 상담 시기·방식 (2) 직접 비교한 항목 1가지 이상과 그 내용 (3) 그 차이가 내 결정에 준 영향 (4) 다른 분이 웨딩업체를 고를 때 고민하면 좋을 포인트 1가지","제목은 아래 규칙을 모두 지켜 주세요. 하나라도 어기면 적립이 불가합니다.","비교한 업체 이름은 1곳만, 공식 상호 그대로(예: '베리굿'이 아니라 '베리굿웨딩'). 여러 곳과 비교했다면 나머지는 본문에 적어 주세요.","우리 업체명은 '다이렉트결혼준비' 또는 '다이렉트웨딩'으로 쓰고 '다이렉트'로 줄이지 않기(본문도 동일)","'후기' 포함, 공백 포함 30자 이내 (예: 아이웨딩 vs 다이렉트웨딩 상담 비교 후기)","게시판에 이미 있는 제목과 같은 제목 불가","본문에도 비교한 업체 이름 기재(단, 타사 플래너 이름, 개인정보는 노출 금지)","타사를 깎아내리는 표현, 허위사실이 있으면 적립이 불가합니다.","글자수 최소 500자 이상(공백 제외, 첫 줄 대가 문구 제외) 작성 필수. 사진과 해쉬태그는 선택이며, 사진을 올릴 경우 직접 찍은 사진만 인정(캡처는 이름·연락처를 가려 주세요)","게시글 내 비교한 타사의 위치가 보이도록 지도 첨부 선택(필수 아님)","업체 사정에 따라 추후 내용은 변동될 수 있으며, 포인트악용 등 지속 불가능한 이슈 발생시 제도는 폐지될 수 있습니다.","이미 적립 받으신 후기를 삭제하거나 검색·네이버 서비스 공개 허용을 해제하시는 경우 포인트는 회수 및 재적립 불가합니다.","본문 첫 줄에 '이 글은 다이렉트결혼준비 카페 활동으로 적립포인트를 받는 대가로 작성했습니다.' 문구를 그대로 넣고, 본문보다 글자를 크게 하거나 색을 다르게 해 주세요.","ChatGPT, Gemini 등 AI를 이용해 작성하거나 다듬은 후기는 포인트 적립이 불가합니다.","다른 회원의 글, 운영진 예시, 본인이 다른 곳에 올린 글을 복사하거나 짜깁기한 글은 적립이 불가합니다.","업체 이름이나 특정 단어를 제목·본문·태그에 반복해서 넣은 글은 적립이 불가합니다.","게시글은 '검색·네이버 서비스 공개'를 허용해 주세요. 허용하지 않은 글은 적립이 불가합니다.","다이렉트결혼준비의 아쉬웠던 점이나 고민했던 점을 함께 적어도 적립에 불이익이 없습니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"직접 상담·방문(박람회 상담 포함)한 업체와 다이렉트결혼준비를 비교한 후기만 작성합니다."},{"id":"prep-104","name":"우리 신혼집 가전소개","url":"http://guide.directwed.co.kr/main/detail?idx=104&ridx=6","normal":5000,"best":null,"count":"5회","board":"후기(가전)","boardUrl":"https://cafe.naver.com/directwedding?iframe_url=/ArticleList.nhn%3Fsearch.clubid=25228091%26search.menuid=280%26search.boardtype=L","label":"우리 신혼집 가전소개","sections":[{"title":"규정","rules":["우리 신혼집에 설치한 가전제품 1개를 정해 설치/사용 후기를 구체적으로 작성","제목에는 반드시 가전제품의 1개의 업체명, 제품명, 모델명 기재 (예시, LG전자 세탁기 워시타워 W17WTA 사용후기)","글자수 최소 300자 이상, 실제 찍은 사진 3장 이상, 해쉬태그 5개 이상 작성 필수","후기가 많은 대형가전(냉장고, 세탁기, TV 등) 보다는 소형가전 위주로 작성","다이렉트를 통해 구매한 가전이 아니어도 적립 가능","22년 3월 24일 이후 작성 게시글부터 적립이 가능합니다.","업체 사정에 따라 추후 내용은 변동될 수 있으며, 포인트악용 등 지속 불가능한 이슈 발생시 제도는 폐지될 수 있습니다.","이달의 가전 핫딜 매장 후기와 중복 적립이 거절될 수 있습니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"우리 신혼집에 설치한 가전제품 1개를 정해 설치/사용 후기를 구체적으로 작성"},{"id":"prep-120","name":"웨딩 소품 후기","url":"http://guide.directwed.co.kr/main/detail?idx=120&ridx=6","normal":10000,"best":null,"count":"1회","board":"업체후기(웨딩통합)","boardUrl":"https://cafe.naver.com/ArticleList.nhn?search.clubid=25228091&search.menuid=135&search.boardtype=L","label":"웨딩 소품 후기","sections":[{"title":"규정","rules":["플라워디렉팅, 웨딩 포스터, 풍선 장식, 식권도장, 포토부스 등 결혼식 또는 촬영 준비 과정에서 업체를 통해 진행한 웨딩 소품 후기를 작성해 주세요.","제휴 업체가 있는 품목 후기는 적립 불가합니다. (부케, 반지, 청찹장 등)","글 500자 이상 (ㅋ, ㅎ, ! 등의 특수문자, 공백, 이모티콘, 스티커 제외), 직접 찍은 업체사진 3장 이상을 포함해야 합니다."]},{"title":"제목 및 내용 상세규정","rules":["제목에는 업체명이 반드시 포함되어야 합니다.","지나치게 짧은 제목이나 본문내용을 추측하기 힘든 의미 없는 제목 등은 승인이 거절될 수 있습니다.","본인이 경험한 내용에 대해 후기 형태로 내용을 작성하셔야 합니다. 해당 업체의 이벤트 내용, 원단 설명 등 단순 정보 나열 또는 광고성 글은 승인이 거절될 수 있습니다."]}],"groups":[],"topics":[],"imgs":0,"hint":"플라워디렉팅, 웨딩 포스터, 풍선 장식, 식권도장, 포토부스 등 결혼식 또는 촬영 준비 과정에서 업체를 통해 진행한 웨딩 소품 후기를 작성해 주세요."}]},{"id":"newlywed","name":"신혼임신출산","desc":"신혼 생활 부터 임신·출산·육아 까지 결혼 이후 항목에 대한 포인트","items":[{"id":"newlywed-113","name":"신혼생활 서비스/용품 후기","url":"http://guide.directwed.co.kr/main/detail?idx=113&ridx=15","normal":3000,"best":null,"count":"5회","board":"후기(신혼생활)","boardUrl":"https://cafe.naver.com/f-e/cafes/25228091/menus/456?viewType=L","label":"신혼생활 서비스 용품 후기","sections":[{"title":"규정","rules":["신혼 생활에 사용한 서비스/용품 후기 작성해 주세요.","제목에 업체 또는 서비스명 작성 필수","글자 수 300자 이상, 실제 촬영한 사진 3장 이상 첨부 필수","비제휴 업체 후기도 가능 (단, 제휴 업체가 있는 품목은 적립 불가)","후기 예시:\n-식사/배달 준비 관련(ex. 밀키트, 정기 배송 식재료 서비스 등)\n-욕실 ·세면용품 (치약, 수건, 샴푸 등)\n-세탁 ·청소 ·위생 용품 (섬유 유연제, 청소 도구 등)","신혼 생활과 지나치게 맞지 않는 품목/서비스의 경우 적립 대상에서 제외"]}],"groups":[],"topics":[],"imgs":0,"hint":"신혼 생활에 사용한 서비스/용품 후기 작성해 주세요."},{"id":"newlywed-114","name":"출산 전 서비스/용품 후기","url":"http://guide.directwed.co.kr/main/detail?idx=114&ridx=15","normal":3000,"best":null,"count":"2회","board":"후기(임신출산육아)","boardUrl":"https://cafe.naver.com/f-e/cafes/25228091/menus/457","label":"출산 전 서비스 용품 후기","sections":[{"title":"규정","rules":["임신 중 사용한 제품이나 서비스 후기 작성해 주세요.","제목에 업체 또는 서비스명 작성 필수","글자 수 300자 이상, 실제 촬영한 사진 3장 이상 첨부 필수","비제휴 업체 후기도 가능 (단, 제휴 업체가 있는 품목은 적립 불가)","후기 예시: 엽산/철분 등 영양제, 산전검사/난임센터/산부인과 등 병원, 만삭사진, 태교여행, 산전마사지, 임산부 의류, 임신축하 서비스 등","출산 전 주제와 지나치게 맞지 않는 품목/서비스의 경우 적립 대상에서 제외"]}],"groups":[],"topics":[],"imgs":0,"hint":"임신 중 사용한 제품이나 서비스 후기 작성해 주세요."},{"id":"newlywed-115","name":"출산 후 서비스/용품 후기","url":"http://guide.directwed.co.kr/main/detail?idx=115&ridx=15","normal":3000,"best":null,"count":"2회","board":"후기(임신출산육아)","boardUrl":"https://cafe.naver.com/f-e/cafes/25228091/menus/457","label":"출산 후 서비스 용품 후기","sections":[{"title":"규정","rules":["아기 출산 후 사용한 제품 및 케어 서비스 후기 작성해 주세요.","제목에 업체 또는 서비스명 작성 필수","글자 수 300자 이상, 실제 촬영한 사진 3장 이상 첨부 필수","비제휴 업체 후기도 가능 (단, 제휴 업체가 있는 품목은 적립 불가)","후기 예시: 산후조리원, 산후도우미, 베이비 제품, 신생아 촬영, 카시트, 유모차, 모빌, 매트, 분유, 젖병, 장난감 등","출산 후 주제와 지나치게 맞지 않는 품목/서비스의 경우 적립 대상에서 제외"]}],"groups":[],"topics":[],"imgs":0,"hint":"아기 출산 후 사용한 제품 및 케어 서비스 후기 작성해 주세요."}]},{"id":"blog","name":"블로그","desc":"블로그 포스팅 및 정보공유 시 포인트 지급","items":[{"id":"blog-62","name":"블로그 포스팅","url":"http://guide.directwed.co.kr/main/detail?idx=62&ridx=9","normal":2000,"best":5000,"count":"1일 1포스팅","board":"","boardUrl":"","label":"블로그 포스팅 블로그 우수포스팅","sections":[{"title":"20건 적립 가능 주제","rules":["다이렉트 / 스튜디오 / 드레스 / 메이크업 / 웨딩홀"]},{"title":"10건 적립 가능 주제","rules":["예물 / 예복 / 한복 / 허니문 / 가전 / 부케 / DVD / 본식사진 / 폐백 / 웨딩카 / 축하연주"]},{"title":"1. 적립 가능 후기 조건","rules":["다이렉트를 통해 정계약한 업체 후기만 적립 가능 (혼수 업체 후기는 완납 4주 후 적립 가능하며, 드레스·웨딩홀의 미계약 제휴업체 투어 후기는 각 품목 유의 사항에 따라 예외 적용)","계약 취소 시 지급된 포인트는 회수","워크인 계약, 비제휴/인증 업체 후기는 적립 불가","비제휴 업체 관련 내용이 포스팅 제목 또는 본문에 일부라도 포함되면 적립 불가","온라인·전화·카카오톡 상담이나 온라인 계약은 적립 불가"]},{"title":"2. 작성 형식 안내","rules":["업체 담당자와의 상담 내용을 바탕으로 한 실제 경험을 후기 형식으로 작성","느낀 점(좋았던 점, 아쉬웠던 점, 개선이 필요한 부분 등)을 솔직하게 작성","단순 정보 전달이나 광고성 내용, 정보 공유를 목적으로 작성된 포스팅은 적립 불가","지나치게 세분화된 주제는 적립 불가","ChatGPT, Gemini 등 AI를 이용해 작성된 후기는 포인트 적립이 불가"]},{"title":"3. 포스팅 관리 및 제한 사항","rules":["품목별 적립 가능 주제 표에서 별도 횟수·세분화 기준이 없는 주제는 각각 최대 1건만 적립 가능 (일반·우수 포스팅 통합)","일반 포스팅·우수 포스팅 간 동일 URL 중복 신청·적립 불가","동일한 사진·내용·경험을 재사용하거나 주제만 변경하여 중복 신청한 후기는 적립 불가","모든 품목에서 업체 내부 인테리어·전체 공간 소개 등 포괄적인 내부 후기는 단독 주제로 적립 불가 (로비·대기실·상담실 등 표에 명시된 개별 공간 주제는 적립 가능)","업체·시설 리뉴얼 여부와 관계없이 이미 적립받은 주제는 다른 조합이나 포스팅으로 재신청 불가\nEX) 웨딩홀 포토존 + 포토테이블 적립 후, 포토존 + 축의대로 재신청 시 포토존 주제 중복으로 적립 불가","적립된 포스팅 수정, 비공개, 삭제 시 포인트 회수 (회수된 포스팅은 재신청, 적립 불가)","허위 작성 시 포인트 회수 및 패널티 적용","기승인된 건이라도, 적립 불가 주제로 확인되면 포인트 회수됨"]},{"title":"전체 투어 후기 공통 규정","rules":["전체 투어 후기는 업체별 최대 1건 적립 가능 (포인트 신청 시 비고란에 포스팅에서 작성한 모든 적립 가능 주제를 반드시 기재)","전체 투어 후기에 포함된 주제는 간략하게 작성했더라도 추후 중복 적립 불가하며, 포함되지 않은 주제는 별도 적립 가능\nEX) 드레스샵 전체 투어 후기에서 로비·대기실, 피팅룸을 작성했다면 해당 주제는 추가 적립 불가하며, 작성하지 않은 상담실 후기는 별도 적립 가능"]},{"title":"1. 제목 작성","rules":["포스팅 제목에 업체명과 적립 가능 주제에 기재된 주제명을 반드시 포함해야 함","포스팅 제목에는 업체명을 반드시 기재해야 하며, 적립 가능 주제명 대신 다른 내용으로 작성하는 경우 포인트 신청 시 비고란에 업체명 + 적립 가능 주제명을 반드시 기재해야 함\nEX) ㅇㅇ웨딩홀 로비 후기 / ㅇㅇ드레스샵 상담 후기 등","지점명이 있는 경우 업체명과 지점명을 함께 기재해야 함\nEX) ㅇㅇ한복 강남점"]},{"title":"2. 포스팅 조건","rules":["각 품목의 실제 경험을 바탕으로 작성한 후기만 적립 가능","포스팅 종류별 사진·글자 수·해시태그 기준 준수","동일 URL·동일 주제로 일반/우수 포스팅 중복 적립 불가","주제별 관련 사진 비중 60% 이상","수정 중인 적립 기준은 확정 전 적용 여부 확인 필요"]},{"title":"일반 포스팅","rules":["본인이 직접 촬영한 사진 또는 본인이 등장하는 업체 촬영 사진 1장 이상 (모니터, 태블릿, 카메라 화면 캡처 등은 인정되지 않음)","글자 수 제한은 없으나, 내용이 너무 짧을 경우 적립 불가"]},{"title":"우수 포스팅","rules":["직접 작성한 후기 500자 이상 (공백, 이모티콘, 중복 문구 및 후기와 무관한 인사말·주소·일상 내용 제외)","본인이 직접 촬영한 사진 또는 본인이 등장하는 업체 촬영 사진 3장 이상 (모니터, 태블릿, 카메라 화면 캡처 등은 인정되지 않음)","관련 해시태그 5개 이상"]},{"title":"3. 공통 작성 항목","rules":["업체명과 정확한 적립 가능 주제 작성","다이렉트 이용 장단점 및 홍보 문구 포함 (추천인 언급은 홍보 문구로 인정되지 않음)","다이렉트 카페 주소 : https://cafe.naver.com/directwedding (링크 형태로 삽입 필수)","공정거래위원회 문구는 포스팅 최상단에 글자 크기·색을 동일하게 기입해야 함\nEX) “이 포스팅은 다이렉트 결혼준비를 소개하면서 웨딩 소품(부케, 폐백 등)을 받을 수 있는 포인트를 제공받아 작성했습니다.”"]},{"title":"직접 방문 사진","rules":["업체 방문 시 직접 촬영한 사진만 인정","포스팅 주제와 일치하는 사진 필수","대리인이나 타인이 찍은 사진 불가"]},{"title":"주제 관련성","rules":["각 주제별 사진 비중 60% 이상, 주제에 맞는 사진만 적립 가능","주제와 무관한 사진은 적립 불가","사진의 품질 중요"]},{"title":"내부/상담 사진","rules":["실제 내부 모습이 포함된 사진 필수","상담 장면이 담긴 사진 권장","내부 공간의 특징을 잘 보여주는 구도"]},{"title":"외부/가는 길/주차 사진","rules":["건물 외관, 간판, 주변 환경 포함","주차 시설 및 접근성 보여주는 사진","가는 길 안내에 도움되는 사진 첨부"]},{"title":"제한 사항","rules":["명함, 상담지, 화보 사진 등 자료만 촬영한 사진 적립 불가","태블릿, 모니터 등 촬영한 사진 적립 불가","초점 나간 사진, 성의 없는 사진 등 적립 불가","본인이 등장하는 업체 촬영 사진은 예외적으로 인정","사진 수정·편집 시 적립 불가 (얼굴 모자이크만 허용)","카페 후기에 사용한 사진 재사용 시 적립 불가","업체 홈페이지 혹은 관련 SNS 사진을 추가 사용 시 출처 필수","사진 도용 시 포인트 회수 및 패널티 적용"]},{"title":"6. 블로그 포스팅 신청 방법","rules":["블로그 포스팅은 ‘서포터즈’ 등급만 신청 가능","부케·본식사진·DVD·축하연주·폐백의 포인트 신청 목록은 본식 이후 자동 생성"]},{"title":"신청 순서","rules":["① 블로그 포스팅/우수포스팅 선택","② 게시글 URL 입력","*아이디는 고정되어 수정 불가 (블로그 주소만 변경한 경우 '7. 블로그 주소만 변경한 경우' 참고)","③ 포스팅 작성일 선택","④ 작성 여부 확인","⑤ 신청"]},{"title":"화면 참고 사항","rules":["블로그 주소만 변경한 경우 '7. 블로그 주소만 변경한 경우' 참고"]},{"title":"7. 블로그 주소만 변경한 경우","rules":["완전히 다른 아이디는 해당되지 않으며, 동일한 네이버 아이디에서 주소만 변경한 경우에만 적용","블로그 ID 변경은 1회만 가능","담당자 확인 후 포인트 신청 시 확인되는 블로그 ID 변경 처리됨"]},{"title":"변경 신청 방법","rules":["네이버 PC버전에서 '네이버 ID / 변경한 블로그 ID / 글쓰기 / 관리·통계'가 모두 확인되는 인증 캡처본을 첨부하고, 아래 회신 양식을 작성하여 1:1 문의해야 함"]},{"title":"[회신 양식]","rules":["네이버 ID:","변경된 블로그 ID:","인증 캡처본 첨부파일"]}],"groups":[{"name":"다이렉트","sections":[{"title":"세분화 규정","rules":["전체 투어 후기는 '2. 기본 규정'의 전체 투어 후기 공통 규정을 따름 (여러 적립 가능 상담 주제를 함께 작성한 경우에만 인정)","다이렉트 품목은 다이렉트결혼준비 박람회에 직접 방문하여 진행한 상담 후기를 대상으로 함","포스팅 제목에 실제 계약한 업체명을 반드시 기재하고, 계약 확인이 완료된 경우에만 적립 가능 (상담만 진행한 경우 적립 불가)","스드메 상담 후기에는 본문에 추천 업체명을 반드시 기재하고, 추천 이유·질문/답변·행사·금액 등 상담 내용을 작성","혼수 업체는 정계약 및 완납 4주 이후 담당 플래너에게 계약 등록 여부를 확인한 후 신청","다이렉트 위치/내부 안내, 참여 업체 소개, 계약 내용 나열, 선택 이유/비교/팁/고민 정리, 폐백 진열 설명 등 단순 정보 전달성 포스팅 적립 불가"]},{"title":"사진 규정","rules":["화보·상담지만 촬영한 사진으로 작성한 후기는 적립 불가"]}],"topics":[{"name":"스튜디오 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"드레스 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"메이크업 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"스드메 총평","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"웨딩홀 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"혼수업체 상담 (업체별 최대 4건)","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"}]},{"name":"스튜디오","sections":[{"title":"세분화 규정","rules":["전체 투어 후기는 '2. 기본 규정'의 전체 투어 후기 공통 규정을 따름","촬영 후기는 배경별 최대 1건 적립 가능하며, 동일 배경의 신부 단독·신랑 단독·커플 촬영은 별도 주제로 구분하여 적립 불가","간식·준비사항·안내사항·배경 설명은 단독 또는 서로 조합하여 작성하더라도 적립 불가","촬영 원본 및 수정본 수령 후기는 적립 불가","악세사리·소품은 신랑·신부 구분 없이 각 주제별 최대 1건만 적립 가능"]},{"title":"사진 규정","rules":["촬영 상담 : 촬영 담당자와 상담하는 장면, 촬영할 씬을 고르는 모습","촬영 후기 : 스튜디오 배경에서 실제로 촬영한 사진 (※모니터·핸드폰 화면 사진은 불가)","촬영 셀렉 : 셀렉실 내부 모습, 셀렉 중인 사진","수령 : 앨범이나 액자를 직접 수령한 사진\n※ 촬영 사진은 얼굴만 모자이크 가능. 촬영 장소, 드레스, 예복 등을 가린 경우 적립 불가"]},{"title":"토탈 스튜디오 유의 사항","rules":["토탈 스튜디오 이용 시 포스팅 제목에 업체명과 '토탈' 문구 반드시 기재","토탈 스튜디오 내 공간(로비·대기실·드레스룸·피팅룸·메이크업룸·헤어룸) 및 악세사리·소품 후기는 '스튜디오' 품목으로 신청","드레스 피팅·가봉·착용 후기는 '드레스' 품목, 메이크업·헤어 시술 후기는 '메이크업' 품목으로 신청\n※ 스튜디오 후기에 드레스·메이크업 시술 관련 내용이 포함된 경우 적립 불가"]}],"topics":[{"name":"가는 길·외관·주차·교통 (2개 이상 묶어 작성)","desc":"해당 주제와 직접 관련된 실제 방문/이용 과정, 직접 촬영한 사진 및 솔직한 경험"},{"name":"촬영 상담","desc":"담당자와 실제 나눈 촬영 콘셉트, 씬 선택 및 상담 질문·답변"},{"name":"로비·대기실","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"드레스룸·피팅룸","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"메이크업룸·헤어룸","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"셀렉실","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"악세사리","desc":"직접 확인하거나 사용한 악세사리·소품의 종류, 특징 및 실제 이용 경험"},{"name":"소품","desc":"직접 확인하거나 사용한 악세사리·소품의 종류, 특징 및 실제 이용 경험"},{"name":"촬영 (배경별)","desc":"해당 배경의 촬영 과정, 작가 디렉팅 및 실제 촬영 경험 (신부 단독·신랑 단독·커플 촬영 통합)"},{"name":"셀렉","desc":"실제 사진 셀렉 공간, 선택 과정과 느낀 점"},{"name":"대여예복","desc":"스튜디오 제공 예복·한복의 실제 착용 모습과 경험"},{"name":"대여한복","desc":"스튜디오 제공 예복·한복의 실제 착용 모습과 경험"},{"name":"앨범 수령","desc":"완성 앨범의 실물 구성, 인쇄 상태, 수령 및 확인 경험"},{"name":"액자 수령","desc":"완성 액자의 실물 상태, 디자인 및 수령 경험"}]},{"name":"드레스","sections":[{"title":"세분화 규정","rules":["전체 투어 후기는 '2. 기본 규정'의 전체 투어 후기 공통 규정을 따름","피팅·가봉은 동일 드레스당 통합 최대 1건 적립 가능","개별 공간 후기는 실제 구분된 공간에 한해 적립 가능","드레스 팁만 정리한 포스팅 및 드레스 외 메이크업 등 다른 품목 내용이 포함된 포스팅은 적립 불가","토탈 스튜디오 이용 시 촬영 드레스 피팅·가봉과 촬영 당일 드레스 후기만 적립 가능"]},{"title":"사진 규정","rules":["드레스 투어 : 드레스샵 내부 사진, 피팅룸, 악세사리, 소품, 피팅 모습","촬영 가봉 : 피팅룸 내 드레스 착용 사진","촬영 당일 드레스 : 스튜디오에서 드레스 착용 후 촬영한 사진","본식 가봉 : 피팅 시 촬영이 제한되어 드레스샵 내부 사진 등으로 대체 (※ 투어 사진과 중복 불가)","본식 당일 드레스 : 홀 또는 신부 대기실에서 드레스 착용 사진"]},{"title":"유의 사항","rules":["다이렉트 제휴 드레스 업체와 계약한 경우에만, 투어만 진행한 다른 제휴 업체 후기도 함께 적립 가능 (다이렉트를 통해 A, B, C 드레스 업체를 투어 하고 A와 계약했다면, B, C 업체 투어 후기까지 적립 가능)"]}],"topics":[{"name":"가는 길·외관·주차·교통 (2개 이상 묶어 작성)","desc":"해당 주제와 직접 관련된 실제 방문/이용 과정, 직접 촬영한 사진 및 솔직한 경험"},{"name":"상담·계약","desc":"직접 상담받은 구성과 계약 과정, 담당자 설명과 느낀 점"},{"name":"로비·대기실","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"신랑·지인 대기실","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"피팅룸","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"상담실","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"드레스 종류·전시공간","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"악세사리","desc":"직접 확인하거나 사용한 악세사리·소품의 종류, 특징 및 실제 이용 경험"},{"name":"소품","desc":"직접 확인하거나 사용한 악세사리·소품의 종류, 특징 및 실제 이용 경험"},{"name":"헬퍼","desc":"실제로 이용한 헬퍼 서비스와 현장 도움 경험"},{"name":"촬영 드레스 피팅·가봉 (드레스별)","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"본식 드레스 피팅·가봉 (드레스별)","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"2부 드레스 피팅·가봉 (드레스별)","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"촬영 당일 드레스 (드레스별)","desc":"촬영·본식 당일 드레스 착용 모습과 실제 촬영 경험"},{"name":"본식 당일 드레스 (총 1건)","desc":"촬영·본식 당일 드레스 착용 모습과 실제 촬영 경험"},{"name":"본식 당일 2부 드레스 (총 1건)","desc":"촬영·본식 당일 드레스 착용 모습과 실제 촬영 경험"}]},{"name":"메이크업","sections":[{"title":"세분화 규정","rules":["전체 투어 후기는 '2. 기본 규정'의 전체 투어 후기 공통 규정을 따름","리허설/데모 메이크업, 눈썹 단독 후기 및 종이/문자 안내사항만 작성한 후기는 적립 불가","수정 메이크업·헤어는 촬영/본식 각각 신랑·신부 최대 1건씩, 총 4건 가능 (메이크업·헤어 분리 적립 불가)","혼주 메이크업·헤어 스타일링·메이크업 유지력은 실제 계약한 서비스별 최대 1건씩 가능","토탈 스튜디오 이용 시 촬영 메이크업·촬영 헤어 스타일링·촬영 메이크업/헤어 유지력 후기만 적립 가능 (상담 후기 불가)"]},{"title":"사진 규정","rules":["메이크업 상담 : 상담실 내부 사진 또는 상담 받는 모습 (※ 화보, 태블릿, 휴대폰만 찍힌 사진은 인정되지 않음)","촬영 메이크업 : 헤어, 메이크업이 보이는 사진","본식 메이크업 : 헤어, 메이크업이 보이는 사진","헤어 스타일링 : 실제 스타일링 과정 및 완성된 헤어 사진 필수","수정 메이크업·헤어 : 수정 과정 또는 수정 전후 사진 필수"]}],"topics":[{"name":"가는 길·외관·주차·교통 (2개 이상 묶어 작성)","desc":"해당 주제와 직접 관련된 실제 방문/이용 과정, 직접 촬영한 사진 및 솔직한 경험"},{"name":"대기실","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"상담실","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"메이크업 공간","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"헤어 공간","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"락커룸·피팅룸","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"메이크업 상담","desc":"메이크업 상담"},{"name":"신부 메이크업 상담","desc":"담당자와 직접 나눈 메이크업·헤어 상담 내용, 질문·답변 및 비교/선택 경험"},{"name":"신부 헤어 상담","desc":"담당자와 직접 나눈 메이크업·헤어 상담 내용, 질문·답변 및 비교/선택 경험"},{"name":"신랑 메이크업 상담","desc":"담당자와 직접 나눈 메이크업·헤어 상담 내용, 질문·답변 및 비교/선택 경험"},{"name":"신랑 헤어 상담","desc":"담당자와 직접 나눈 메이크업·헤어 상담 내용, 질문·답변 및 비교/선택 경험"},{"name":"메이크업 부위별 후기 (촬영/본식 구분)","desc":"메이크업 부위별 후기 (촬영/본식 구분)"},{"name":"기초 메이크업","desc":"해당 시술의 실제 진행 과정, 완성 모습 및 직접 경험한 느낌"},{"name":"베이스 메이크업","desc":"해당 시술의 실제 진행 과정, 완성 모습 및 직접 경험한 느낌"},{"name":"아이 메이크업","desc":"해당 시술의 실제 진행 과정, 완성 모습 및 직접 경험한 느낌"},{"name":"립 메이크업","desc":"해당 시술의 실제 진행 과정, 완성 모습 및 직접 경험한 느낌"},{"name":"바디 메이크업","desc":"해당 시술의 실제 진행 과정, 완성 모습 및 직접 경험한 느낌"},{"name":"블러셔·쉐딩·헤어라인","desc":"해당 시술의 실제 진행 과정, 완성 모습 및 직접 경험한 느낌"},{"name":"헤어 스타일링 후기 (촬영/본식 구분)","desc":"헤어 스타일링 후기 (촬영/본식 구분)"},{"name":"신부 헤어 스타일링","desc":"헤어 스타일링 과정, 완성 모습 및 직접 경험한 느낌"},{"name":"신랑 헤어 스타일링","desc":"헤어 스타일링 과정, 완성 모습 및 직접 경험한 느낌"},{"name":"수정 메이크업·헤어 (촬영/본식 구분)","desc":"수정 메이크업·헤어 (촬영/본식 구분)"},{"name":"신부 수정 메이크업·헤어","desc":"실제로 받은 수정 과정이나 수정 전후 모습을 직접 촬영한 후기"},{"name":"신랑 수정 메이크업·헤어","desc":"실제로 받은 수정 과정이나 수정 전후 모습을 직접 촬영한 후기"},{"name":"메이크업/헤어 유지력 후기 (촬영/본식 구분)","desc":"메이크업/헤어 유지력 후기 (촬영/본식 구분)"},{"name":"신부 메이크업 유지력","desc":"실제 사용 후 시간 경과에 따른 상태 변화와 느낀 점"},{"name":"신부 헤어 유지력","desc":"실제 사용 후 시간 경과에 따른 상태 변화와 느낀 점"},{"name":"신랑 메이크업 유지력","desc":"실제 사용 후 시간 경과에 따른 상태 변화와 느낀 점"},{"name":"신랑 헤어 유지력","desc":"실제 사용 후 시간 경과에 따른 상태 변화와 느낀 점"},{"name":"혼주 메이크업","desc":"혼주 메이크업"},{"name":"혼주 메이크업","desc":"해당 시술의 실제 진행 과정, 완성 모습 및 직접 경험한 느낌"},{"name":"혼주 헤어 스타일링","desc":"해당 시술의 실제 진행 과정, 완성 모습 및 직접 경험한 느낌"},{"name":"혼주 메이크업 유지력","desc":"실제 사용 후 시간 경과에 따른 상태 변화와 느낀 점"}]},{"name":"웨딩홀","sections":[{"title":"세분화 규정","rules":["전체 투어 후기는 '2. 기본 규정'의 전체 투어 후기 공통 규정을 따름","홀 내부는 홀별 1건 (사회자석·주례석·혼주석 개별 적립 불가)","부대시설은 작성한 모든 부대시설명을 제목에 기재하고, 누락 시 포인트 신청 비고란에 업체명과 모든 부대시설명 기재 필수","엘리베이터·동선·화장실·음료 시식은 단독 주제로 적립 불가","웨딩홀 연계업체(스튜디오·드레스·메이크업 등) 및 해당 공간 관련 내용이 포스팅 제목 또는 본문에 일부라도 포함되면 적립 불가"]},{"title":"사진 규정","rules":["위치·주차 : 외관, 가는 길, 주차장","로비 : 로비, 축의금, 포토테이블, 대기 공간","홀/신부대기실/폐백실/연회장/기타 : 각 공간 내부 사진"]},{"title":"유의 사항","rules":["보증인원에 따라 포인트 미지급될 수 있으니, 담당자에게 사전 확인 필수","다이렉트 제휴 웨딩홀 업체와 계약한 경우에만, 투어만 진행한 다른 제휴 업체 후기도 함께 적립 가능 (다이렉트를 통해 A, B, C 웨딩홀 업체를 투어 하고 A와 계약했다면, B, C 업체 투어 후기까지 적립 가능)"]}],"topics":[{"name":"가는 길·외관·주차·교통 (2개 이상 묶어 작성)","desc":"해당 주제와 직접 관련된 실제 방문/이용 과정, 직접 촬영한 사진 및 솔직한 경험"},{"name":"로비","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"홀 (홀별)","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"신부대기실 (홀별)","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"폐백실","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"상담실·예약실","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"연회장","desc":"각 공간의 구조·시설·인테리어 및 실제 방문·이용 경험"},{"name":"시식 (계약 확인된 웨딩홀만 가능 / 최대 5건)","desc":"실제 시식한 음식 구성, 맛, 서비스와 개인적인 평가"},{"name":"본식 리허설 (실제 진행 시)","desc":"실제로 진행한 리허설 과정과 현장 경험"},{"name":"본식 당일 웨딩홀","desc":"결혼식 당일 웨딩홀 이용 과정, 현장 분위기 및 실제 경험"},{"name":"부대시설 (2개 이상 묶어 작성 / 횟수 제한 없음) - 포토존 - 포토테이블 - 답례품 - 정산실 - 하객 라운지(휴게공간) - 축의대 - 수유실 - 혼주대기실 - 락커룸 - 서브대기실 - 야외정원","desc":"현장에서 직접 확인한 해당 시설의 구조와 이용 경험"}]},{"name":"예물","sections":[{"title":"세분화 규정","rules":["전체 투어 후기는 '2. 기본 규정'의 전체 투어 후기 공통 규정을 따름"]},{"title":"사진 규정","rules":["예물 상담 : 웨딩링, 다이아, 혼주 예물, 신부 세트, 상담 중 사진","촬영 예물 : 스튜디오 배경에서 촬영한 예물 착용 사진","본식 예물 : 홀 또는 신부대기실에서 촬영한 예물 착용 사진"]},{"title":"유의 사항","rules":["예물 상담은 실제 예물 제휴 업체를 방문한 후기만 적립 가능","박람회에서 상담하신 후기는 예물 품목으로 적립 불가 (박람회는 '다이렉트' 품목으로 신청)"]}],"topics":[{"name":"가는 길·외관·주차·교통 (2개 이상 묶어 작성)","desc":"해당 주제와 직접 관련된 실제 방문/이용 과정, 직접 촬영한 사진 및 솔직한 경험"},{"name":"예물 상담/계약 후기 (최대 5건)","desc":"예물 상담/계약 후기 (최대 5건)"},{"name":"웨딩밴드 디자인 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"웨딩밴드 소재·색상 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"다이아몬드·보석 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"각인·커스텀 제작 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"혼주 예물 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"신랑 웨딩밴드 피팅","desc":"웨딩밴드의 실제 착용 모습, 디자인 비교와 착용감"},{"name":"신부 웨딩밴드 피팅","desc":"웨딩밴드의 실제 착용 모습, 디자인 비교와 착용감"},{"name":"신부 주얼리 (상담/수령 중 총 1건)","desc":"해당 주제와 직접 관련된 실제 방문/이용 과정, 직접 촬영한 사진 및 솔직한 경험"},{"name":"티아라 (상담/수령 중 총 1건)","desc":"해당 주제와 직접 관련된 실제 방문/이용 과정, 직접 촬영한 사진 및 솔직한 경험"},{"name":"상담실","desc":"실제 상담실의 구조, 시설 및 상담 환경"},{"name":"촬영 예물","desc":"해당 촬영/본식 당일 실제 경험과 직접 촬영한 관련 모습"},{"name":"본식 예물","desc":"해당 촬영/본식 당일 실제 경험과 직접 촬영한 관련 모습"},{"name":"신랑·신부 웨딩밴드 수령","desc":"실제로 수령한 완성품의 구성·외관·품질과 수령 경험"},{"name":"혼주 예물 수령","desc":"실제로 수령한 완성품의 구성·외관·품질과 수령 경험"}]},{"name":"예복","sections":[{"title":"세분화 규정","rules":["전체 투어 후기는 '2. 기본 규정'의 전체 투어 후기 공통 규정을 따름","대여 예복은 가봉 후기 불가, 피팅 후기 가능","수령·반납 후기 적립 불가","스튜디오에서 제공한 예복은 '스튜디오' 품목, 드레스샵에서 제공한 예복은 '드레스' 품목으로 신청"]},{"title":"사진 규정","rules":["예복 상담 : 상담 중인 모습, 원단, 셔츠, 수제화 등 보여준 내용","예복 가봉 : 1차 또는 2차 가봉 시 착용 사진","촬영 예복 : 스튜디오 배경에서 촬영한 예복 착용 사진","본식 예복 : 홀 또는 신부 대기실에서 촬영한 예복 착용 사진"]},{"title":"유의 사항","rules":["예복 상담은 실제 예복 제휴 업체를 방문한 후기만 적립 가능","박람회에서 상담하신 후기는 예복 품목으로 적립 불가 (박람회는 '다이렉트' 품목으로 신청)"]}],"topics":[{"name":"가는 길·외관·주차·교통 (2개 이상 묶어 작성)","desc":"해당 주제와 직접 관련된 실제 방문/이용 과정, 직접 촬영한 사진 및 솔직한 경험"},{"name":"예복 상담·계약 (최대 5건)","desc":"예복 상담·계약 (최대 5건)"},{"name":"수제화 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"셔츠 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"넥타이 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"원단 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"예복 디자인·색상·패턴 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"맞춤 제작 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"촬영/본식 예복 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"악세사리·소품","desc":"해당 주제와 직접 관련된 실제 방문/이용 과정, 직접 촬영한 사진 및 솔직한 경험"},{"name":"체촌","desc":"실제 신체 치수 측정 과정과 맞춤 예복 제작을 위한 상담 경험"},{"name":"상담실","desc":"실제 상담실의 구조, 시설 및 상담 환경"},{"name":"피팅룸","desc":"피팅룸의 구조, 시설 및 예복 피팅 경험"},{"name":"맞춤 예복 1차 가봉","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"맞춤 예복 2차 가봉","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"촬영 예복 피팅","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"본식 예복 피팅","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"촬영 당일 예복 (최대 3건)","desc":"해당 촬영/본식 당일 실제 경험과 직접 촬영한 관련 모습"},{"name":"본식 당일 예복","desc":"해당 촬영/본식 당일 실제 경험과 직접 촬영한 관련 모습"}]},{"name":"한복","sections":[{"title":"세분화 규정","rules":["전체 투어 후기는 '2. 기본 규정'의 전체 투어 후기 공통 규정을 따름","본식 당일 한복은 신랑·신부 각각 최대 1건, 신랑 측 어머니·신부 측 어머니 각각 최대 1건 (총 최대 4건)","한복 피팅은 서로 다른 한복별로 세분화 가능"]},{"title":"사진 규정","rules":["한복 상담 : 상담 중인 모습, 보여준 원단 및 소품","한복 가봉 : 피팅한 한복 착용 사진","촬영 한복 : 스튜디오 배경에서 촬영한 한복 착용 사진","본식 한복 : 결혼식장 홀 또는 신부대기실에서 촬영한 한복 착용 사진"]},{"title":"유의 사항","rules":["한복 상담은 실제 한복 제휴 업체를 방문한 후기만 적립 가능","박람회에서 상담하신 후기는 한복 품목으로 적립 불가 (박람회는 '다이렉트' 품목으로 신청)"]}],"topics":[{"name":"가는 길·외관·주차·교통 (2개 이상 묶어 작성)","desc":"해당 주제와 직접 관련된 실제 방문/이용 과정, 직접 촬영한 사진 및 솔직한 경험"},{"name":"한복 상담/계약 후기 (최대 5건)","desc":"한복 상담/계약 후기 (최대 5건)"},{"name":"원단 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"저고리 디자인 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"치마 디자인 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"색상·배색 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"자수·장식 디자인 상담","desc":"담당자와 직접 나눈 해당 주제의 상담 내용, 비교/선택 과정 및 질문·답변"},{"name":"악세사리·소품","desc":"해당 주제와 직접 관련된 실제 방문/이용 과정, 직접 촬영한 사진 및 솔직한 경험"},{"name":"신랑 한복 피팅 (최대 2건)","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"신부 한복 피팅 (최대 2건)","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"신랑 한복 가봉","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"신부 한복 가봉","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"신랑 측 어머니 한복 피팅 (최대 2건)","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"신부 측 어머니 한복 피팅 (최대 2건)","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"신랑 측 어머니 한복 가봉","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"신부 측 어머니 한복 가봉","desc":"실제 피팅/가봉/체촌 과정, 착용 모습과 조정·착용감에 대한 경험"},{"name":"촬영 한복","desc":"해당 촬영 당일 실제 경험과 직접 촬영한 관련 모습"},{"name":"본식 당일 신랑 한복","desc":"해당 본식 당일 실제 경험과 직접 촬영한 관련 모습"},{"name":"본식 당일 신부 한복","desc":"해당 본식 당일 실제 경험과 직접 촬영한 관련 모습"},{"name":"본식 당일 신랑 측 어머니 한복","desc":"해당 본식 당일 실제 경험과 직접 촬영한 관련 모습"},{"name":"본식 당일 신부 측 어머니 한복","desc":"해당 본식 당일 실제 경험과 직접 촬영한 관련 모습"}]},{"name":"허니문","sections":[{"title":"세분화 규정","rules":["전체 투어 후기는 '2. 기본 규정'의 전체 투어 후기 공통 규정을 따름","허니문 여행 후 실제 경험을 작성한 여행 후기는 업체 전체 투어 후기와 별개로 적립 가능","항공기·여행지·관광·리조트 상담은 주제별 최대 1건, 상담 전체 최대 4건 적립 가능"]},{"title":"사진 규정","rules":["허니문 상담 : 모니터 일부가 포함된 상담 장면의 사진 (모니터 단독 사진은 적립 불가)","허니문 후기 : 실제 항공기·관광지 사진"]},{"title":"유의 사항","rules":["허니문 상담은 실제 허니문 제휴 업체를 방문한 후기만 적립 가능","박람회에서 상담하신 후기는 허니문 품목으로 적립 불가 (박람회는 '다이렉트' 품목으로 신청)","지역에 따라 포인트 적립이 제한될 수 있으므로 허니문 계약 담당자에게 사전 확인해야 함"]}],"topics":[{"name":"가는 길·외관·주차·교통 (2개 이상 묶어 작성)","desc":"해당 주제와 직접 관련된 실제 방문/이용 과정, 직접 촬영한 사진 및 솔직한 경험"},{"name":"항공기 상담","desc":"항공편·좌석·경유 등 실제 상담받은 내용"},{"name":"여행지 상담","desc":"방문할 여행지의 특징과 상담을 통한 선택 과정"},{"name":"관광 상담","desc":"관광 일정·장소와 실제 상담받은 내용"},{"name":"리조트 상담","desc":"객실 타입, 편의시설과 실제 상담받은 내용"},{"name":"여행 후 실제 후기 (날짜별 횟수 제한 없음)","desc":"실제 신혼여행에서 경험한 관광·숙박·식사·활동 등을 날짜별로 작성 (DAY 1, DAY 2 또는 허니문 1일차, 2일차 등)"}]},{"name":"가전","sections":[{"title":"세분화 규정","rules":["가전은 구매한 제품만 후기 적립 가능 (미구매 제품 상담 후기 불가)","동일 제품의 설치/사용 후기는 통합 최대 1건만 적립 가능 (중복 적립 불가)"]},{"title":"사진 규정","rules":["해당 제품이 잘 보이는 사진"]},{"title":"적립 제외 및 상세 조건","rules":["노트북, 핸드폰, 모니터, 스피커, 웨어러블 제품 및 밥솥, 전자레인지, 오븐 등 소형가전 구매 시 적립 불가","소형가전 + *단품을 함께 구매한 경우 적립 불가","*단품만 구매한 경우 적립 불가","구독으로 계약한 경우 적립 불가","방문 당일 예약한 경우 적립 불가","가전 상담 후기를 포함한 모든 포스팅은 제품 설치 완료 이후에만 작성 및 신청 가능","*단품 : TV, 냉장고, 세탁기, 김치 냉장고 등 1개만 구입한 경우"]},{"title":"적립 가능한 조건","rules":["삼성스토어, LG전자 베스트샵에서만 적립 가능","반드시 신혼가전예약센터 https://wedding.oopy.io/elec 혹은 카카오톡 채널을 통해 사전 예약 후 방문 및 계약","최종 결제 금액이 총 600만원 이상일 경우에만 적립 가능","삼성 스토어 : 다이렉트 쿠폰 적용 계약만 적립 가능 (쿠폰은 예약한 번호로 자동 발급)","LG전자 베스트샵 : 웨딩업체 연결 경로로 계약한 경우에만 적립 가능 (입주, 이사, 임직원, 공무원, 군인 혜택 적용 시 적립 불가)"]},{"title":"예약 시 유의 사항 및 계약 이후 신청 기한","rules":["예약 시 입력한 이름과 전화번호가 계약자 정보와 정확히 일치해야 적립 가능 (정보 불일치 시 계약 확인 불가)","예약일과 계약일이 30일 이상 차이 나는 경우 다이렉트 예약으로 인정되지 않아 적립 불가","삼성 스토어 : 최초 예약일 기준 4개월 이내 계약 시만 적립 가능","LG전자 베스트샵 : 최초 예약일 기준 6개월 이내 계약 시만 적립 가능","※ 계약자 명의가 미정인 경우 신랑·신부 모두 사전 예약 권장"]}],"topics":[{"name":"상담 후기 (구매한 제품별)","desc":"실제 매장에서 상담받은 가전 구성과 제품 비교 경험"},{"name":"설치/사용 후기 (제품별 각 1건)","desc":"구매한 가전의 설치 과정·설치 후 모습 및 실제 사용 경험"}]},{"name":"부케","sections":[{"title":"세분화 규정","rules":["본식 이후 작성 필수","본식 당일 실제 사용 후기만 적립 가능","부케 선택·온라인·유선 상담 후기 적립 불가","혼주 코사지는 양가·부모별 세분화 없이 통합 최대 1건만 가능"]}],"topics":[{"name":"부케 배송","desc":"본식 당일 실제 수령한 시간, 배송·포장 상태"},{"name":"요청사항 반영 여부","desc":"사전 요청한 꽃·색감·디자인과 실제 받은 부케의 비교"},{"name":"신부대기실에서의 부케","desc":"대기실에서 실제 부케를 든 모습과 경험"},{"name":"홀에서의 부케","desc":"본식 홀에서 실제 부케를 사용한 모습과 경험"},{"name":"부케 유지력","desc":"예식 전후 꽃의 모양과 신선도 변화를 직접 확인한 후기"},{"name":"부토니아","desc":"실제 착용한 부토니아의 디자인과 착용 모습"},{"name":"부토니아 유지력","desc":"사용 중 부토니아의 형태·상태 변화"},{"name":"혼주 코사지","desc":"양가를 통합한 혼주 코사지 착용 모습과 실제 사용 경험"},{"name":"혼주 코사지 유지력","desc":"본식 중 코사지 상태와 유지 경험"},{"name":"사회자 코사지","desc":"실제 사회자 코사지 착용 모습과 사용 경험"}]},{"name":"DVD","sections":[{"title":"세분화 규정","rules":["본식 이후 작성 필수"]},{"title":"사진 규정","rules":["본식 당일 촬영 후기 : 실제 DVD 촬영 담당자가 촬영하는 모습","DVD 수령 후기 : 완성된 DVD의 수령 및 확인 모습을 보여주는 사진"]}],"topics":[{"name":"본식 당일 DVD 촬영 후기 (장소별)","desc":"당일 촬영하는 작가의 모습과 실제 촬영 진행 경험"},{"name":"DVD 수령 후기","desc":"완성 영상의 실제 수령, 확인 및 감상 경험"}]},{"name":"본식사진","sections":[{"title":"세분화 규정","rules":["본식 이후 작성 필수"]},{"title":"사진 규정","rules":["본식 관련 주제에 맞는 실제 촬영 사진 필수","본식사진 셀렉 : 실제 셀렉 중 촬영한 사진 필수"]}],"topics":[{"name":"본식 당일 본식 스냅 (장소별)","desc":"결혼식 당일 실제 본식 스냅 촬영 진행과 현장 경험"},{"name":"본식사진 셀렉 후기","desc":"실제 사진 선택 과정과 셀렉 중 직접 촬영한 사진"},{"name":"앨범 수령 후기","desc":"실제로 수령한 완성품의 구성·외관·품질과 수령 경험"}]},{"name":"폐백","sections":[{"title":"세분화 규정","rules":["본식 이후 작성 필수"]},{"title":"사진 규정","rules":["폐백 진행 과정 및 음식 등 주제 관련 직접 촬영 사진 필수"]}],"topics":[{"name":"본식 당일 폐백 진행 후기","desc":"본식 당일 실제 진행한 폐백 절차와 느낀 점"},{"name":"폐백 음식 시식 후기 (음식 종류별)","desc":"폐백 음식의 실제 구성, 맛과 시식 경험"}]},{"name":"웨딩카","sections":[{"title":"세분화 규정","rules":["본식 이후 작성 필수"]},{"title":"사진 규정","rules":["계약된 웨딩카의 실제 이용 사진 필수"]}],"topics":[{"name":"본식 당일 웨딩카 이용 후기 (최대 10건)","desc":"탑승·이동·승하차 경험과 기사 서비스·응대 포함"}]},{"name":"축하연주","sections":[{"title":"세분화 규정","rules":["본식 이후 작성 필수","본식 당일 실제 진행된 서비스 후기만 적립 가능","해당 서비스 계약 확인 후 적립 가능"]},{"title":"사진 규정","rules":["사회자·주례·축가·연주자·뮤지컬 웨딩 : 본식 당일 해당 서비스가 실제 진행되는 모습"]}],"topics":[{"name":"사회자 (2건)","desc":"본식 당일 해당 서비스의 실제 진행 모습과 이용 경험"},{"name":"주례 (2건)","desc":"본식 당일 해당 서비스의 실제 진행 모습과 이용 경험"},{"name":"축가 (2건)","desc":"본식 당일 해당 서비스의 실제 진행 모습과 이용 경험"},{"name":"연주자 (2건)","desc":"본식 당일 해당 서비스의 실제 진행 모습과 이용 경험"},{"name":"뮤지컬 웨딩 (2건)","desc":"본식 당일 해당 서비스의 실제 진행 모습과 이용 경험"}]}],"topics":[],"imgs":1,"hint":"다이렉트 / 스튜디오 / 드레스 / 메이크업 / 웨딩홀"},{"id":"blog-63","name":"블로그 정보공유","url":"http://guide.directwed.co.kr/main/detail?idx=63&ridx=9","normal":1000,"best":null,"count":"무제한","board":"","boardUrl":"","label":"블로그 정보공유","sections":[{"title":"개념 및 목적","rules":["다이렉트 통해 받은 견적 공유","결혼준비 유용한 자료 제공","예비 신혼부부 도움 제공","커뮤니티 활성화 기여","포인트 적립으로 혜택 획득"]},{"title":"① 불특정 다수가 활용 가능한 정보","rules":["대출 정보, 손 없는 날, 세공비 계산기, 원단 고르는 법 등"]},{"title":"② 포인트 관련 정보","rules":["포인트 적립 방법, 거절 방지 TIP 등"]},{"title":"③ 다이렉트를 통해 도움 받을 수 없는 정보","rules":["대절버스 안내, 신혼여행 짐싸기, 피팅비 봉투, 촬영 피켓, 산전검사 항목, 치아 검진 리스트, 부케 정보 등"]},{"title":"④ 단순 수집한 자료 / 정확하지 않은 견적","rules":["신혼 여행 호텔 리뷰, 평점 등 단순 수집한 자료 또는 견적","정확하고 구체적인 견적 포함 필수 (추정치 견적 불가)"]},{"title":"⑤ 비제휴·인증업체 및 워킹 견적 (웨딩홀 예외)","rules":["비제휴·인증업체의 업체명·견적 포함 자료 (비제휴 웨딩홀 견적 제외)","다이렉트 제휴업체의 워킹 견적 (웨딩홀 견적 제외)"]},{"title":"⑥ 저작권 문제 있는 사진 포함 자료","rules":["AI 생성 이미지, 업체 화보, 타인 SNS 사진, 무단 수집 이미지, 무료 배포 이미지 등","본인 촬영 사진 또는 본인 포함 사진만 적립 가능"]},{"title":"⑦ 무단 활용·수정 자료","rules":["타인의 후기 무단 짜깁기한 자료","적립 불가 판정된 자료를 수정 후 재공유한 경우"]},{"title":"⑧ 단순 정리·반복 공유 자료","rules":["제휴 업체 명만 정리한 자료 (인증업체 리스트 포함)","본식 7일 전부터 이후까지의 체크리스트 등 결혼 준비 후반에 필요한 자료","비슷한 내용을 세분화해 반복 공유한 자료 (일부만 동일한 경우에도 비슷한 자료로 간주)"]},{"title":"동일 예식장 내 복수 홀(장소) 견적 공유 시 유의 사항","rules":["동일 예식장 내 여러 홀은 홀명이 다르거나 일부 항목에 차이가 있어도 대관료·식대·계약 조건 등 주요 견적이 동일하면 중복 공유로 간주하여 적립 불가"]},{"title":"포스팅 규정","rules":["본인 작성 포스팅만 적립 가능","제목은 업체명을 포함하여 명확히 표시","EX) ‘2026년 상반기 00 웨딩홀 대관료 등","[적립 가능 주제] 외 내용 포함 시 적립 불가"]},{"title":"① 간단한 다이렉트 *홍보 내용","rules":["추천인 내용은 홍보로 인정되지 않음. 다이렉트 이용 장점·추천 이유 등 작성 필수"]},{"title":"댓글 규정","rules":["정보요청 댓글 후 40일 이내 공유","정보 요청자 ID당 최대 3건 적립 가능 (자료당 1인 1건)","심사 시점에 정보 요청 댓글이 삭제된 경우 적립 불가","자료 수정 후 달린 댓글에 한해 적립 가능","메일 전송 후 대댓글 작성 필수 (메일 전송 전 대댓글은 재공유로 간주될 수 있음)"]},{"title":"댓글 캡처 시 유의 사항","rules":["댓글이 작성된 날짜, 시간이 보이도록 함","적립을 요청한 사람만 확인되도록 캡처","대댓글이 있을 경우 전체 댓글이 보이도록 캡처"]},{"title":"① 제목에 업체명 또는 자료명 명확히 표시","rules":["EX) ‘2026년 상반기 00 웨딩홀 대관료 등"]},{"title":"② 간단한 다이렉트 *홍보 내용","rules":["추천인 내용은 홍보로 인정되지 않음. 다이렉트 이용 장점·추천 이유 등 작성 필수"]},{"title":"메일함 캡처 및 신청 시 유의 사항","rules":["메일은 5명씩 나누어 발송, 1회 최대 5건 신청 가능 (요청자 외 ID 포함 시 적립 불가)"]},{"title":"포인트 신청 시 필수 첨부 자료","rules":["캡처본은 JPEG·PNG 등 이미지 파일로 첨부 필수 (원본 파일은 원본 그대로 첨부)","댓글·메일 캡처본은 블러 처리·색칠 등 추가 편집 없이 원본 상태 유지 필수"]},{"title":"② 보낸 메일 화면 캡처본","rules":["메일 캡처본은 받는 사람의 ID, 전체 메일 내용, 홍보 내용, 카페 URL 및 공유한 모든 첨부 파일의 크기가 확인되도록 스크롤 캡처 필수","(방법: 10. 자주 묻는 질문 ‘Q. 메일 내용을 전체 캡처하려면 어떻게 하나요?’ 참고)"]},{"title":"③ 공유 중인 원본 파일","rules":["파일의 크기까지 똑같은 공유 중인 원본 파일 첨부 필수","추가 확인이 필요한 경우 담당자가 원본 자료 요청 가능","최초 승인 전까지 포인트 신청 시마다 원본 파일 첨부 필수","PDF 파일 확인은 Chrome 브라우저 기준"]},{"title":"단일 ID 사용 원칙","rules":["포인트 사이트 가입 ID와 네이버 블로그 ID 일치 원칙"]},{"title":"ID 변경 방법","rules":["비고란에 네이버 ID·변경한 블로그 ID(주소) 작성 및 인증 캡처본 첨부"]},{"title":"ID 변경 주의 사항","rules":["최초 신청 시에만 가능","활동 중간에 변경 불가","ID 변경 시 포인트 신청마다 네이버 ID·블로그 ID를 비고란에 기재하고 인증 캡처본 첨부 필수"]},{"title":"인증 캡처본 첨부","rules":["로그인 화면의 '글쓰기', '관리통계' 버튼이 보이는 인증 캡처본 첨부 필수"]},{"title":"① 사이트 로그인","rules":["다이렉트 포인트 사이트 접속","개인 계정으로 로그인"]},{"title":"② 적립신청 선택","rules":["포인트 신청에서 '적립신청' 클릭","‘블로그 정보 공유’ 항목 선택"]},{"title":"③ 블로그 URL 입력 및 공유 아이디 개수 선택","rules":["정보 요청 댓글이 있는 블로그 포스팅 URL을 입력 (고유 숫자 포함 여부 확인)","정보 공유 개수가 2명 이상인 경우 개수에 맞게 선택 (최대 5개까지 신청 가능)","댓글이 달린 순서대로 순차적 신청","다수 견적은 각 포스팅 URL로 별도 신청 (견적별로 해당 포스팅에 정보 요청 댓글 필수)","EX) A·B 견적을 함께 요청한 경우 A·B 포스팅 각각에 댓글이 있어야 하며, 각 URL로 별도 신청"]},{"title":"④ 공유 아이디 작성","rules":["정보 받은 사람의 메일 주소 앞 ID만 입력","※ 네이버가 아닌 타 메일주소(지메일, 네이버, 카카오 등)의 경우도 메일주소 앞 ID만 기입)"]},{"title":"⑤ 비고란 작성","rules":["비고란은 전달사항이 있을 때 작성 (없으면 공란)","해외 신청 시 시차 기재 필수","활동 ID가 다른 경우 네이버 ID·블로그 ID를 비고란에 기재 필수 (8번 참고)"]},{"title":"⑥ 주의사항 동의 및 홍보문구작성 여부 확인","rules":["모든 주의사항 확인 및 동의 필수","다이렉트 홍보 문구 포함 여부 확인"]},{"title":"⑦ 필수 파일 첨부","rules":["7번에 안내된 댓글·메일·원본 파일 첨부 (활동 ID가 다른 경우 인증 캡처본 포함)"]},{"title":"⑧ 신청 버튼 클릭","rules":["모든 정보 확인 후 최종 신청"]},{"title":"Q. 파일 첨부가 안 돼요!","rules":["첨부 파일의 경우 엑셀, PPT, PDF 등이 아닌 이미지 파일(JPEG, PNG 등)로 첨부해 주셔야 합니다.","이미지 첨부 오류 시 파일명 제목을 영문, 한글, 숫자 등으로 바꿔서 재시도 해주시기 바랍니다."]},{"title":"Q. URL이 자동으로 바뀌어요!","rules":["캡처본으로 심사가 이루어지다 보니 카페 URL은 반드시 “https://cafe.naver.com/directwedding”로 기재되어 있어야 합니다. 자동으로 변경되는 경우 수정 부탁드립니다."]},{"title":"Q. 5명 이상 댓글 달렸어요!","rules":["정보 혼선 방지를 위해 5명씩 나누어 메일 발송 바랍니다. 5명 초과 공유해 주신 경우 포인트 지급이 어려울 수 있으니 양해 부탁드립니다."]},{"title":"Q. 적립 불가 자료래요! 수정해서 재공유해도 되나요?","rules":["이미 적립 불가 자료로 공유하신 경우 자료 수정 후 재공유 진행해 주셔도 적립 불가합니다. 자료 수정하신 이후 달린 댓글 건에 한하여만 적립 가능합니다."]},{"title":"Q. 기존 신청/적립 받던 자료를 새로운 포스팅으로 적립 받고 싶은데 방법이 있을까요?","rules":["기존 신청/적립 포스팅 삭제 해주시면 되며, 기존 포스팅 삭제 이후 달린 댓글로 새로운 포스팅 건 적립 가능하니 참고 부탁드립니다."]},{"title":"Q. 1개의 ID 당 3건의 정보 공유 적립 가능합니다. 는 어떤 아이디를 말씀하시는 것인지요?","rules":["댓글로 자료 요청하는 요청자의 아이디를 말하며, 인 당 3개의 정보공유 게시글만 적립 가능합니다.","EX) A ~ E 총 5개의 웨딩홀 정보 공유 포스팅을 올려도 최대 3개 까지만 신청 가능합니다."]},{"title":"Q. 블로그 포스팅과 정보공유 동시에 포인트 적립 가능한가요?","rules":["블로그 정보공유, 블로그 포스팅 각 품목 규정에 맞춰 신청 시 가능합니다."]},{"title":"Q. 메일 내용을 전체 캡처하려면 어떻게 하나요?","rules":["메일 캡처본 캡처 시 한 화면에 메일 전체 내용이 확인될 수 있도록 스크롤 캡처하여 신청해 주셔야 합니다."]},{"title":"크롬(PC)에서 캡처 프로그램을 이용 할 때","rules":["크롬에서 우측상단 ︙모양버튼을 눌러 설정 – 페이지 맨 아래 고급 – 접근성을 선택한다. 스토어 검색에서 Fireshot을 검색하여 + chromed 추가를 해주시면 됩니다.","추가 후 우측 상단에 S 모양– 캡처를 원하는 페이지에서 Capture entire page 를 눌러 주시면 캡처가 됩니다. 캡처된 이미지에서 우 클릭 – 이미지저장을 해주시면 됩니다."]},{"title":"네이버 앱에서 캡처 할 때","rules":["메일창에서 우측 상단 \" ≡ \" 눌러 맨 하단으로 스크롤해보시면 로그아웃 하단 PC버전이 있습니다. PC버전에서 보낸 메일함을 들어가 전체 캡처해주시면 됩니다. 캡처 방법은 네이버 앱 하단에 ＂ … ＂를 눌러 보시면 화면 캡처가 있습니다. 전체화면 캡처를 해주시면 됩니다.","이 외에도 스크롤 캡처 방법 검색 시 다양한 방법 확인되니 참고 부탁드립니다."]},{"title":"Q. 메일 캡처본 내 카페 주소/홍보문구 미작성으로 거절 되었는데 작성해서 메일 다시 보내면 적립 가능한가요?","rules":["기존 적립 받던 포스팅 삭제 해주시면 되며, 기존 포스팅 삭제 이후 달린 댓글로 새로운 포스팅 건 적립 가능하니 참고 부탁드립니다.","EX) 다이렉트 홍보내용, URL 미기입 등"]},{"title":"Q. \"댓글에 메일 주소 없습니다\"가 무슨 뜻인가요?","rules":["자료를 요청 하시는 분께 직접 메일 주소를 받아 공유해 주셔야 합니다.","댓글 요청자가 댓글에 직접 메일 주소를 작성하여 신청하는 경우에만 적립 가능하니 참고 후 활동 부탁드립니다.","기타 문의 사항은 포인트 사이트 [FAQ / 1:1문의] 카테고리 이용 부탁드립니다."]},{"title":"Q. 댓글(대댓글)로 공유 해도 되나요?","rules":["댓글로 공유 불가 및 메일로 최초 자료 전송한 건만 인정됩니다.","댓글로 우선 공유 후 메일로 재공유 하셔도 인정되지 않는 점 참고 부탁드립니다."]}],"groups":[],"topics":[{"name":"웨딩홀","desc":"[적립 가능 주제]\n• 워킹 또는 다이렉트를 통해 직접 받은 웨딩홀 견적\n• 대관료, 식대(1인), 부가서비스, 계약 혜택 등이 구체적으로 포함된 견적\n※ 비제휴 웨딩홀 견적도 적립 가능\n[적립 불가 주제]\n• 다이렉트결혼준비 지사가 없는 지역의 견적\n• 홀패키지 스드메 내용\n• 포스팅 및 자료에 워킹 또는 다이렉트 견적 외 내용 포함되는 경우 (EX. 하객 후기, 타 웨딩 업체를 통해 받은 견적 등)"},{"name":"스튜디오·드레스·메이크업","desc":"[적립 가능 주제]\n• 메이크업/드레스 상담 TIP, 체형별 드레스 선택 TIP, 스튜디오 선택/촬영 TIP\n• 다이렉트결혼준비에서 예식을 진행할 때 도움이 되는 정보\n• 다이렉트결혼준비 예약 후 직접 방문하여 받은 드레스 당일 지정 혜택\n• 본인이 직접 제작한 드레스 도안\n[적립 불가 주제]\n• 스튜디오/드레스/메이크업 견적 (제휴, 워킹, 비제휴, 제휴 종료 업체 모두)\n• 추가금 및 등급 기준표"},{"name":"상견례","desc":"[적립 가능 주제]\n• 자리배치\n• 대화 주제\n• 시간/장소를 정하는 방법\n• 그 외 포괄적인 준비 TIP\n※ 위 적립 가능 주제 중 2가지 이상 포함 필수 (단일 주제만 공유 시 적립 불가)\n※ 상견례 정보공유는 총 1건만 적립 가능\n[적립 불가 주제]\n• 적립 가능 주제 중 1가지만 공유한 경우\n• 맛집/장소 추천\n• 택일/길일 정보\n• 사위/며느리 지원서\n• 적립 가능 주제 내용 없이 상견례 ppt 템플릿만 공유"},{"name":"본식사진","desc":"[적립 가능 주제]\n• 본식사진 업체 선택 TIP\n[적립 불가 주제]\n• 워킹 견적 및 비제휴업체 정보\n• 인증업체 견적\n• 불특정 다수가 활용할 수 있는 일반적인 정보 (EX. 원단 종류, 다이아몬드 등급, 세공비 계산법 등)"},{"name":"예복·한복·예물·허니문","desc":"[적립 가능 주제]\n• 예복/한복/예물 선택 TIP\n• 투어 체크리스트 및 상담 TIP\n• 예물 저렴하게 구매하는 TIP\n• 다이렉트를 통해 본인이 직접 받은 제휴업체 견적\n[적립 불가 주제]\n• 워킹 견적 및 비제휴업체 정보\n• 인증업체 견적\n• 불특정 다수가 활용할 수 있는 일반적인 정보 (EX. 원단 종류, 다이아몬드 등급, 세공비 계산법 등)"},{"name":"혼수·가전","desc":"[적립 가능 주제]\n• 결혼준비에 필요한 혼수 품목 리스트\n[적립 불가 주제]\n• 워킹 견적 및 비제휴업체 정보\n• 인증업체 견적\n• 불특정 다수가 활용할 수 있는 일반적인 정보 (EX. 원단 종류, 다이아몬드 등급, 세공비 계산법 등)"},{"name":"기타 결혼준비","desc":"[적립 가능 주제]\n• 결혼준비 초반에 필요한 각종 체크리스트\n• 다이렉트결혼준비에서 스드메 계약을 준비하는 결혼 초반의 품목 관련 자료"}],"imgs":1,"hint":"다이렉트 통해 받은 견적 공유"}]}]</script>
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'direct-point-check-v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) {}
+  var filter = 'all', query = '', touched = {}, openIds = {};
+  var leaves = {}, items = {}, groups = [], cats = {};
+  var fmt = function(n){ return (Number(n) || 0).toLocaleString('ko-KR') + 'P'; };
+  var el = function(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
+  var safeUrl = function(u){ return /^https?:\/\//.test(u || '') ? u : ''; };
+  var today = function(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  var shortDate = function(x){ return /^\d{4}-\d{2}-\d{2}$/.test(x || '') ? x.slice(5).replace('-', '.') : ''; };
+  var CHEV = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function get(id){ var s = state[id]; return (s && typeof s === 'object' && !Array.isArray(s)) ? s : {}; }
+  var stamp = 0;
+  try { stamp = Number(localStorage.getItem(KEY + '-t')) || 0; } catch(e) {}
+  function setStamp(t){ stamp = t; try { localStorage.setItem(KEY + '-t', String(t)); } catch(e) {} }
+  function persist(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} setStamp(Date.now()); }
+  function upd(id, patch){
+    var s = Object.assign({}, get(id), patch);
+    Object.keys(s).forEach(function(k){ if(s[k] === '' || s[k] == null || (s[k] === 0 && k !== 'p') || s[k] === false) delete s[k]; });
+    if(Object.keys(s).length) state[id] = s; else delete state[id];
+    touched[id] = 1; persist(); render(); push();
+  }
+  function isOpen(id, dflt){ var o = get('_open')[id]; return o == null ? !!dflt : !!o; }
+  function setOpen(id, v){ var o = Object.assign({}, get('_open')); o[id] = v ? 1 : 0; state._open = o; touched._open = 1; persist(); push(); }
+  function customIds(cid){ var c = state._custom; return (c && Array.isArray(c[cid])) ? c[cid] : []; }
+  function itemsOf(cat){
+    var all = cat.items.concat(customIds(cat.id).map(function(id){ return {id: id, custom: true, name: '', normal: 0, best: null, count: '', hint: '', sections: [], groups: [], topics: []}; }));
+    var ord = (state._order && Array.isArray(state._order[cat.id])) ? state._order[cat.id] : [];
+    var pos = {}; ord.forEach(function(id, i){ pos[id] = i; });
+    return all.map(function(it, i){ return {it: it, k: pos[it.id] != null ? pos[it.id] : 100000 + i}; }).sort(function(a, b){ return a.k - b.k; }).map(function(x){ return x.it; });
+  }
+  var nameOf = function(it){ return get(it.id).n || it.name || '새 항목'; };
+  var pointOf = function(it){ var p = get(it.id).p; return p != null ? Number(p) || 0 : (it.best || it.normal || 0); };
+  function saveOrder(cat, list){
+    if(!state._order || typeof state._order !== 'object') state._order = {};
+    state._order[cat.id] = Array.prototype.map.call(list.children, function(x){ return x.dataset.id; });
+    touched._order = 1; persist(); push();
+  }
+  function grow(t){ t.style.height = 'auto'; if(t.scrollHeight) t.style.height = t.scrollHeight + 'px'; }
+  function setVal(input, v){ if(document.activeElement !== input && input.value !== v) input.value = v; }
+
+  /* 체크 단위 하나: 작성/신청 체크박스, 완료일, 메모 */
+  function leafControls(id, it, catId, groupRef, text){
+    var st = el('div', 'st');
+    var mk = function(key, label){
+      var w = el('div', 'ck ' + key);
+      var l = el('label'); var cb = el('input'); cb.type = 'checkbox'; cb.id = 'c-' + id + '-' + key;
+      l.appendChild(cb); l.appendChild(el('span', null, label));
+      var dw = el('span', 'dt'); dw.hidden = true; var dtx = el('span');
+      var d = el('input'); d.type = 'date'; d.id = 'd-' + id + '-' + key; d.setAttribute('aria-label', label + ' 완료일 바꾸기');
+      dw.appendChild(dtx); dw.appendChild(d);
+      w.appendChild(l); w.appendChild(dw); st.appendChild(w); return {cb: cb, d: d, dw: dw, dtx: dtx, w: w};
+    };
+    var cw = mk('w', '작성'), ca = mk('a', '신청');
+    var memo = el('textarea', 'memo'); memo.rows = 1; memo.placeholder = '메모'; memo.id = 'm-' + id; memo.setAttribute('aria-label', '메모');
+    cw.cb.addEventListener('change', function(){ upd(id, cw.cb.checked ? {w: 1, wd: today()} : {w: 0, wd: '', a: 0, ad: ''}); });
+    ca.cb.addEventListener('change', function(){ var s = get(id); upd(id, ca.cb.checked ? {a: 1, ad: today(), w: 1, wd: s.wd || today()} : {a: 0, ad: ''}); });
+    cw.d.addEventListener('change', function(){ upd(id, {wd: cw.d.value}); });
+    ca.d.addEventListener('change', function(){ upd(id, {ad: ca.d.value}); });
+    memo.addEventListener('input', function(){ grow(memo); });
+    memo.addEventListener('change', function(){ upd(id, {m: memo.value.trim()}); });
+    leaves[id] = {it: it, cat: catId, group: groupRef, cw: cw, ca: ca, memo: memo, text: (text || '').toLowerCase(), node: null};
+    return {st: st, memo: memo};
+  }
+
+  function tone(t){
+    if(/질문|Q&A|FAQ/i.test(t)) return 'purple';
+    if(/유의|주의|제한|제외|불가|회수/.test(t)) return 'red';
+    if(/신청|변경|회신/.test(t)) return 'blue';
+    if(/사진|캡처|첨부/.test(t)) return 'green';
+    if(/규정|조건|기준|작성|원칙/.test(t)) return 'orange';
+    return 'gray';
+  }
+  /* 두 번 눌러야 지워지는 삭제 버튼 */
+  var XICON = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  function delBtn(label, fn){
+    var b = el('button', 'x'); b.type = 'button'; b.innerHTML = XICON; b.setAttribute('aria-label', label + ' 삭제'); var armed = false, t = 0;
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(!armed){ armed = true; b.classList.add('arm'); b.textContent = '삭제'; t = setTimeout(function(){ armed = false; b.classList.remove('arm'); b.innerHTML = XICON; }, 3000); return; }
+      clearTimeout(t); fn();
+    });
+    return b;
+  }
+  function setHidden(ids, v){
+    var h = Object.assign({}, get('_hidden'));
+    ids.forEach(function(id){ if(v) h[id] = 1; else delete h[id]; });
+    state._hidden = h; touched._hidden = 1; persist(); render(); push();
+  }
+  function rulesBlock(sections){
+    var f = document.createDocumentFragment();
+    sections.forEach(function(s){
+      var box = el('div', 'sec ' + tone(s.title));
+      var h = el('h4'); h.appendChild(el('span', 'chip', s.title)); box.appendChild(h);
+      var ul = el('ul');
+      s.rules.forEach(function(r){
+        var m = /^([QA])\s*[:.)]\s*([\s\S]*)$/.exec(r);
+        if(!m){ ul.appendChild(el('li', null, r)); return; }
+        var li = el('li', 'qa ' + m[1].toLowerCase()); li.appendChild(el('b', null, m[1])); li.appendChild(el('span', null, m[2])); ul.appendChild(li);
+      });
+      box.appendChild(ul); f.appendChild(box);
+    });
+    return f;
+  }
+  function details(title, open){ var d = el('details', 'cond'); if(open) d.open = true; d.appendChild(el('summary', null, title)); return d; }
+
+  function topicRow(it, cat, g, t, groupRef){
+    var id = it.id + '::' + (g ? g.name + '::' : '') + t.name;
+    for(var k = 2; leaves[id]; k++) id = it.id + '::' + (g ? g.name + '::' : '') + t.name + '#' + k;
+    var row = el('div', 'leaf');
+    var main = el('div', 'lmain');
+    var lh = el('div', 'lhead'); lh.appendChild(el('div', 'lname', t.name));
+    lh.appendChild(delBtn(t.name, function(){ setHidden([id], 1); })); main.appendChild(lh);
+    if(t.desc) main.appendChild(el('div', 'ldesc', t.desc));
+    var c = leafControls(id, it, cat.id, groupRef, [it.name, g ? g.name : '', t.name].join(' '));
+    main.appendChild(c.st); main.appendChild(c.memo);
+    row.appendChild(main);
+    leaves[id].node = row; leaves[id].label = (g ? g.name + ' › ' : '') + t.name;
+    return row;
+  }
+
+  function buildItem(cat, it, list){
+    var id = it.id;
+    var hasTopics = (it.topics && it.topics.length) || (it.groups && it.groups.length);
+    var item = el('div', 'item'); item.dataset.id = id;
+    if(openIds[id]) item.classList.add('open');
+    var row = el('div', 'row');
+    var grip = el('button', 'grip'); grip.type = 'button'; grip.setAttribute('aria-label', '순서 바꾸기. 끌거나 위아래 화살표 키');
+    grip.innerHTML = '<svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><g fill="currentColor"><circle cx="2" cy="3" r="1.4"/><circle cx="8" cy="3" r="1.4"/><circle cx="2" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="2" cy="13" r="1.4"/><circle cx="8" cy="13" r="1.4"/></g></svg>';
+    var tg = el('button', 'tg'); tg.type = 'button'; tg.innerHTML = CHEV;
+    var main = el('div', 'main');
+    var name = el('div', 'name'), meta = el('div', 'meta', [it.count, it.hint].filter(Boolean).join(' · '));
+    var pt = el('div', 'pt'); var tag = el('em'); var ptText = document.createTextNode(''); pt.appendChild(tag); pt.appendChild(ptText);
+    var removeItem = function(purge){
+      if(!purge){ setHidden([id], 1); return; }
+      state._custom[cat.id] = customIds(cat.id).filter(function(x){ return x !== id; });
+      delete state[id]; var h = Object.assign({}, get('_hidden')); delete h[id]; state._hidden = h; touched._hidden = 1; touched._custom = 1; touched[id] = 1; persist(); build(); render(); push();
+    };
+    var head = el('div', 'head'); head.appendChild(name); head.appendChild(pt); head.appendChild(delBtn(it.name || '항목', function(){ removeItem(false); }));
+    main.appendChild(head); if(meta.textContent) main.appendChild(meta);
+    row.appendChild(grip); row.appendChild(tg); row.appendChild(main);
+    var prog = null;
+    var detail = el('div', 'detail');
+
+    if(!hasTopics){
+      var c = leafControls(id, it, cat.id, null, it.name);
+      main.appendChild(c.st); main.appendChild(c.memo);
+      leaves[id].node = null;
+    } else {
+      prog = el('div', 'prog'); main.appendChild(prog);
+      if(it.topics.length){
+        var tl = el('div', 'topics');
+        it.topics.forEach(function(t){ tl.appendChild(topicRow(it, cat, null, t, null)); });
+        detail.appendChild(tl);
+      }
+      it.groups.forEach(function(g){
+        var gid = id + '::' + g.name;
+        var box = el('div', 'group');
+        var gh = el('button', 'ghead'); gh.type = 'button';
+        var gi = el('span', 'gchev'); gi.innerHTML = CHEV; gh.appendChild(gi);
+        gh.appendChild(el('span', 'gname', g.name));
+        var gp = el('span', 'gprog'); gh.appendChild(gp);
+        var body = el('div', 'gbody');
+        var ref = {box: box, prog: gp, n: 0, a: 0, shown: 0};
+        if(g.sections.length){ var d = details(g.name + ' 규정', false); d.appendChild(rulesBlock(g.sections)); body.appendChild(d); }
+        var tl2 = el('div', 'topics');
+        g.topics.forEach(function(t){ tl2.appendChild(topicRow(it, cat, g, t, ref)); });
+        body.appendChild(tl2);
+        if(isOpen(gid, false)) box.classList.add('open');
+        gh.setAttribute('aria-expanded', box.classList.contains('open') ? 'true' : 'false');
+        gh.addEventListener('click', function(){ var o = box.classList.toggle('open'); gh.setAttribute('aria-expanded', o ? 'true' : 'false'); setOpen(gid, o); });
+        box.appendChild(gh); box.appendChild(body); detail.appendChild(box); groups.push(ref);
+      });
+    }
+
+    if(!it.custom){
+      var cd = details('작성 조건', !hasTopics);
+      var dl = el('div', 'pchips');
+      var prop = function(k, v, href, tn){ if(!v) return; var c = el(href ? 'a' : 'span', 'chip ' + tn); if(href){ c.href = href; c.target = '_blank'; c.rel = 'noopener'; } c.appendChild(el('b', null, k)); c.appendChild(el('span', null, v + (href ? ' ↗' : ''))); dl.appendChild(c); };
+      prop('포인트', it.best ? '우수 ' + fmt(it.best) + ' / 일반 ' + fmt(it.normal) : fmt(it.normal || 0), '', 'green');
+      prop('횟수', it.count, '', 'blue');
+      prop('게시판', it.board, safeUrl(it.boardUrl), 'purple');
+      prop('신청 품목명', it.label, '', 'yellow');
+      prop('원문', it.imgs ? '가이드북 (이미지 안내 있음)' : '가이드북', safeUrl(it.url), 'gray');
+      cd.appendChild(dl);
+      if(!it.sections.length) cd.appendChild(el('div', 'none', '공통 조건 외에 따로 적힌 조건이 없습니다.'));
+      cd.appendChild(rulesBlock(it.sections));
+      detail.appendChild(cd);
+    }
+    var ed = details('항목 수정', !!it.custom);
+    var form = el('div', 'form');
+    var iName = el('input'); iName.type = 'text'; iName.placeholder = it.name || '항목 이름'; iName.id = 'f-' + id + '-n';
+    var iPt = el('input'); iPt.type = 'number'; iPt.min = '0'; iPt.step = '500'; iPt.inputMode = 'numeric'; iPt.id = 'f-' + id + '-p';
+    var f1 = el('label', 'fld'); f1.htmlFor = iName.id; f1.appendChild(el('span', null, '항목 이름')); f1.appendChild(iName);
+    var f2 = el('label', 'fld'); f2.htmlFor = iPt.id; f2.appendChild(el('span', null, hasTopics ? '주제 하나당 포인트' : '포인트')); f2.appendChild(iPt);
+    form.appendChild(f1); form.appendChild(f2); ed.appendChild(form);
+    detail.appendChild(ed);
+    item.appendChild(row); item.appendChild(detail); list.appendChild(item);
+
+    var toggle = function(){ var o = item.classList.toggle('open'); if(o) openIds[id] = 1; else delete openIds[id]; tg.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+    tg.addEventListener('click', toggle); name.addEventListener('click', toggle); meta.addEventListener('click', toggle);
+    if(prog) prog.addEventListener('click', toggle);
+    iName.addEventListener('change', function(){ var v = iName.value.trim(); upd(id, {n: v === it.name ? '' : v}); });
+    iPt.addEventListener('change', function(){ var v = iPt.value === '' ? null : Math.max(0, Math.round(Number(iPt.value) || 0)); if(!it.custom && v === (it.best || it.normal || 0)) v = null; upd(id, {p: v}); });
+
+    grip.addEventListener('pointerdown', function(e){
+      e.preventDefault();
+      try { grip.setPointerCapture(e.pointerId); } catch(err) {}
+      item.classList.add('drag');
+      var move = function(ev){
+        var sibs = list.children;
+        for(var i = 0; i < sibs.length; i++){
+          var s = sibs[i]; if(s === item || s.hidden) continue;
+          var r = s.getBoundingClientRect();
+          if(ev.clientY >= r.top && ev.clientY <= r.bottom){
+            var before = ev.clientY < r.top + r.height / 2;
+            if(before && s.previousElementSibling !== item) list.insertBefore(item, s);
+            else if(!before && s.nextElementSibling !== item) list.insertBefore(item, s.nextSibling);
+            break;
+          }
+        }
+      };
+      var up = function(){
+        grip.removeEventListener('pointermove', move); grip.removeEventListener('pointerup', up); grip.removeEventListener('pointercancel', up);
+        item.classList.remove('drag'); saveOrder(cat, list);
+      };
+      grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', up); grip.addEventListener('pointercancel', up);
+    });
+    grip.addEventListener('keydown', function(e){
+      if(e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      var up = e.key === 'ArrowUp', sib = up ? item.previousElementSibling : item.nextElementSibling;
+      while(sib && sib.hidden) sib = up ? sib.previousElementSibling : sib.nextElementSibling;
+      if(!sib) return;
+      list.insertBefore(item, up ? sib : sib.nextSibling); grip.focus(); saveOrder(cat, list);
+    });
+
+    items[id] = {item: item, it: it, cat: cat.id, name: name, tag: tag, ptText: ptText, tg: tg, prog: prog, iName: iName, iPt: iPt, hasTopics: hasTopics, purge: it.custom ? function(){ removeItem(true); } : null};
+  }
+
+  var CATUI = {cafe: ['☕', 'orange'], fair: ['🎪', 'purple'], vendor: ['🏬', 'blue'], prep: ['💍', 'red'], newlywed: ['🍼', 'green'], blog: ['✍️', 'yellow']};
+  function build(){
+    var root = document.getElementById('cats'), jump = document.getElementById('jump');
+    root.textContent = ''; jump.textContent = ''; leaves = {}; items = {}; groups = []; cats = {};
+    DATA.forEach(function(cat){
+      var ui = CATUI[cat.id] || ['📌', 'gray'];
+      var a = el('a', ui[1]); a.href = '#' + cat.id;
+      var ji = el('span', 'ico', ui[0]); ji.setAttribute('aria-hidden', 'true'); a.appendChild(ji); a.appendChild(el('span', null, cat.name));
+      var jc = el('small'); a.appendChild(jc); jump.appendChild(a);
+      a.addEventListener('click', function(){ if(!sec.classList.contains('open')){ sec.classList.add('open'); hb.setAttribute('aria-expanded', 'true'); setOpen('cat:' + cat.id, true); } });
+      var sec = el('section', 'cat ' + ui[1]); sec.id = cat.id;
+      var h = el('h2');
+      var hb = el('button', 'chead'); hb.type = 'button';
+      var ci = el('span', 'gchev'); ci.innerHTML = CHEV; hb.appendChild(ci);
+      var hi = el('span', 'cico', ui[0]); hi.setAttribute('aria-hidden', 'true'); hb.appendChild(hi); hb.appendChild(el('span', 'cname', cat.name));
+      var cnt = el('small'); hb.appendChild(cnt); h.appendChild(hb);
+      var cbar = el('div', 'bar cbar'); var cfill = el('i'); cbar.appendChild(cfill);
+      sec.appendChild(h); sec.appendChild(cbar);
+      var body = el('div', 'cbody');
+      body.appendChild(el('p', 'cdesc', cat.desc));
+      var list = el('div', 'list'); body.appendChild(list);
+      itemsOf(cat).forEach(function(it){ buildItem(cat, it, list); });
+      var empty = el('div', 'empty', '조건에 맞는 항목이 없습니다.'); empty.hidden = true; body.appendChild(empty);
+      var add = el('button', 'add', '+ 새 항목'); add.type = 'button';
+      add.addEventListener('click', function(){
+        if(!state._custom || typeof state._custom !== 'object') state._custom = {};
+        var id = cat.id + '-c' + Date.now().toString(36);
+        state._custom[cat.id] = customIds(cat.id).concat([id]);
+        if(state._order && Array.isArray(state._order[cat.id])) state._order[cat.id].push(id);
+        touched._custom = 1; touched._order = 1; openIds[id] = 1; persist(); build(); render(); push();
+        if(items[id]) items[id].iName.focus();
+      });
+      body.appendChild(add);
+      var rest = el('details', 'trash'); rest.hidden = true;
+      var rsum = el('summary'), rlist = el('div', 'tlist'); rest.appendChild(rsum); rest.appendChild(rlist);
+      body.appendChild(rest);
+      sec.appendChild(body); root.appendChild(sec);
+      if(isOpen('cat:' + cat.id, true)) sec.classList.add('open');
+      hb.setAttribute('aria-expanded', sec.classList.contains('open') ? 'true' : 'false');
+      hb.addEventListener('click', function(){ var o = sec.classList.toggle('open'); hb.setAttribute('aria-expanded', o ? 'true' : 'false'); setOpen('cat:' + cat.id, o); });
+      cats[cat.id] = {sec: sec, cnt: cnt, fill: cfill, empty: empty, jc: jc, rest: rest, rsum: rsum, rlist: rlist};
+    });
+  }
+
+  function catOf(k){ return leaves[k] ? leaves[k].cat : (items[k] ? items[k].cat : null); }
+  function render(){
+    var T = {n: 0, w: 0, a: 0, total: 0, pts: 0}, perItem = {}, perCat = {};
+    var q = query.trim().toLowerCase(), narrowing = !!q || filter !== 'all';
+    var H = get('_hidden'), hc = {};
+    Object.keys(H).forEach(function(k){ var c = catOf(k); if(c) (hc[c] || (hc[c] = [])).push(k); });
+    groups.forEach(function(g){ g.n = 0; g.a = 0; g.shown = 0; });
+    Object.keys(leaves).forEach(function(id){
+      var lf = leaves[id], s = get(id), p = pointOf(lf.it);
+      if(H[id] || H[lf.it.id]){ if(lf.node) lf.node.hidden = true; return; }
+      T.n++; T.total += p; if(s.w) T.w++; if(s.a){ T.a++; T.pts += p; }
+      lf.cw.cb.checked = !!s.w; lf.cw.dw.hidden = !s.w; lf.cw.w.classList.toggle('on', !!s.w); lf.cw.dtx.textContent = shortDate(s.wd) || '날짜'; setVal(lf.cw.d, s.wd || '');
+      lf.ca.cb.checked = !!s.a; lf.ca.dw.hidden = !s.a; lf.ca.w.classList.toggle('on', !!s.a); lf.ca.dtx.textContent = shortDate(s.ad) || '날짜'; setVal(lf.ca.d, s.ad || '');
+      setVal(lf.memo, s.m || ''); grow(lf.memo);
+      var show = (filter === 'all' || (filter === 'todo' && !s.w) || (filter === 'written' && s.w && !s.a) || (filter === 'applied' && s.a))
+        && (!q || lf.text.indexOf(q) >= 0 || nameOf(lf.it).toLowerCase().indexOf(q) >= 0);
+      if(lf.node){ lf.node.hidden = !show; lf.node.classList.toggle('done', !!s.a); }
+      var pi = perItem[lf.it.id] || (perItem[lf.it.id] = {n: 0, w: 0, a: 0, shown: 0}); pi.n++; if(s.w) pi.w++; if(s.a) pi.a++; if(show) pi.shown++;
+      if(lf.group){ lf.group.n++; if(s.a) lf.group.a++; if(show) lf.group.shown++; }
+    });
+    groups.forEach(function(g){ g.prog.textContent = '신청 ' + g.a + ' / ' + g.n; g.box.hidden = g.shown === 0; g.box.classList.toggle('force', narrowing && g.shown > 0); });
+    Object.keys(items).forEach(function(id){
+      var nd = items[id], s = get(id), p = pointOf(nd.it), pi = perItem[id] || {n: 0, w: 0, a: 0, shown: 0};
+      nd.name.textContent = nameOf(nd.it);
+      nd.tg.setAttribute('aria-label', nameOf(nd.it) + ' 펼치기');
+      nd.tg.setAttribute('aria-expanded', nd.item.classList.contains('open') ? 'true' : 'false');
+      var edited = s.p != null || nd.it.custom;
+      nd.tag.textContent = edited ? '직접 입력' : (nd.it.best ? '우수' : '일반');
+      nd.tag.className = (!edited && nd.it.best) ? '' : 'n';
+      nd.ptText.nodeValue = fmt(p) + (nd.hasTopics ? ' × ' + pi.n : '');
+      if(nd.prog) nd.prog.textContent = '작성 ' + pi.w + ' · 신청 ' + pi.a + ' / ' + pi.n;
+      nd.item.classList.toggle('done', pi.n > 0 && pi.a === pi.n);
+      nd.item.classList.toggle('force', nd.hasTopics && narrowing && pi.shown > 0);
+      setVal(nd.iName, s.n || nd.it.name || ''); setVal(nd.iPt, String(p));
+      nd.item.hidden = pi.shown === 0;
+      var c = perCat[nd.cat] || (perCat[nd.cat] = {n: 0, a: 0, shown: 0}); c.n += pi.n; c.a += pi.a; c.shown += pi.shown;
+    });
+    DATA.forEach(function(cat){
+      var c = perCat[cat.id] || {n: 0, a: 0, shown: 0}, nd = cats[cat.id];
+      nd.cnt.textContent = '신청 ' + c.a + ' / ' + c.n; nd.jc.textContent = c.a + '/' + c.n;
+      nd.fill.style.width = (c.n ? c.a / c.n * 100 : 0) + '%';
+      nd.empty.hidden = c.shown > 0;
+      var ks = hc[cat.id] || [];
+      nd.rest.hidden = !ks.length; nd.rsum.textContent = '삭제한 항목 ' + ks.length + '개';
+      nd.rlist.textContent = '';
+      ks.forEach(function(k){
+        var lf = leaves[k], isItem = !!items[k], it = isItem ? items[k].it : lf.it;
+        var r = el('div', 'trow');
+        r.appendChild(el('span', 'tname', nameOf(it) + (!isItem && lf.label ? ' › ' + lf.label : '')));
+        var back = el('button', 'btn', '되돌리기'); back.type = 'button'; back.addEventListener('click', function(){ setHidden([k], 0); }); r.appendChild(back);
+        if(isItem && items[k].purge){ var pg = delBtn(nameOf(it) + ' 영구', items[k].purge); r.appendChild(pg); }
+        nd.rlist.appendChild(r);
+      });
+      if(ks.length > 1){ var all = el('button', 'btn', '모두 되돌리기'); all.type = 'button'; all.addEventListener('click', function(){ setHidden(ks, 0); }); nd.rlist.appendChild(all); }
+      nd.sec.classList.toggle('force', narrowing && c.shown > 0);
+    });
+    document.getElementById('s-total').textContent = fmt(T.total);
+    document.getElementById('s-w').textContent = T.w + ' / ' + T.n;
+    document.getElementById('s-a').textContent = T.a + ' / ' + T.n;
+    document.getElementById('s-pt').textContent = fmt(T.pts);
+    document.getElementById('s-bar').style.width = (T.total ? Math.min(100, T.pts / T.total * 100) : 0) + '%';
+  }
+
+  /* 저장: 브라우저에 바로 쓰고, 계정 저장소가 열리면 거기에도 쓴다 */
+  var doc = null, writing = false, dirty = false;
+  var api = null, timer = 0;
+  function push(){
+    if(api){ clearTimeout(timer); timer = setTimeout(send, 800); return; }
+    if(!doc) return;
+    if(writing){ dirty = true; return; }
+    writing = true; dirty = false;
+    doc.set({items: JSON.parse(JSON.stringify(state)), v: 3}).then(function(){ setSync(true); }, function(){ setSync(false); })
+      .then(function(){ writing = false; if(dirty) push(); });
+  }
+  function setSync(ok, msg){
+    document.getElementById('sync').textContent = msg || (ok
+      ? '체크, 날짜, 메모, 순서는 내 계정에 저장되어 다른 기기에서도 이어집니다.'
+      : '체크, 날짜, 메모, 순서는 이 브라우저에 저장됩니다.');
+  }
+  /* 서버 저장: 링크의 #k=키 로 /api/direct-point 에 읽고 쓴다 */
+  var SAVED = '체크, 날짜, 메모, 순서는 서버에 저장되어 어느 기기에서든 이어집니다.';
+  var OFFLINE = '서버에 연결하지 못해 이 브라우저에만 저장 중입니다. 연결되면 다시 올립니다.';
+  function call(method, body, keepalive){
+    return fetch('/api/direct-point', {method: method, body: body, keepalive: !!keepalive, cache: 'no-store',
+      headers: {'Authorization': 'Bearer ' + api, 'Content-Type': 'application/json'}});
+  }
+  function payload(){ return JSON.stringify({items: state, t: stamp}); }
+  function send(){
+    clearTimeout(timer); timer = 0;
+    if(!api) return;
+    if(writing){ dirty = true; return; }
+    writing = true; dirty = false;
+    call('PUT', payload()).then(function(r){ setSync(r.ok, r.ok ? SAVED : OFFLINE); }, function(){ setSync(false, OFFLINE); })
+      .then(function(){ writing = false; if(dirty) send(); });
+  }
+  function pull(){
+    return call('GET').then(function(r){
+      if(r.status === 401){ api = null; setSync(false, '링크의 키가 맞지 않아 이 브라우저에만 저장됩니다.'); return; }
+      if(!r.ok) throw 0;
+      return r.json().then(function(remote){
+        setSync(true, SAVED);
+        var t = Number(remote.t) || 0, items = remote.items;
+        if(items && typeof items === 'object' && t > stamp){ applyRemote(items, true); if(!Object.keys(touched).length) setStamp(t); }
+        else if(t < stamp && Object.keys(state).length) send();
+      });
+    }).catch(function(){ setSync(false, OFFLINE); });
+  }
+  function connectApi(){
+    if(!/^https?:$/.test(location.protocol)) return;
+    var key = '';
+    var m = /[#&]k=([^&]+)/.exec(location.hash);
+    try { if(m){ key = decodeURIComponent(m[1]); localStorage.setItem(KEY + '-k', key); } else key = localStorage.getItem(KEY + '-k') || ''; } catch(e) { if(m) key = m[1]; }
+    if(!key){ setSync(false, '링크에 키(#k=...)가 없어 이 브라우저에만 저장됩니다.'); return; }
+    api = key; pull();
+    document.addEventListener('visibilitychange', function(){
+      if(!api) return;
+      if(document.hidden){ if(timer){ clearTimeout(timer); timer = 0; call('PUT', payload(), true).catch(function(){}); } }
+      else if(!timer && !writing) pull();
+    });
+  }
+  function editing(){ var a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== 'checkbox'); }
+  function applyRemote(remote, quiet){
+    var next = {};
+    Object.keys(remote).forEach(function(k){ if(remote[k] && typeof remote[k] === 'object') next[k] = remote[k]; });
+    var had = Object.keys(touched);
+    had.forEach(function(k){ if(state[k] != null) next[k] = state[k]; else delete next[k]; });
+    state = next; persist();
+    var go = function(){ build(); render(); };
+    if(editing()) document.addEventListener('focusout', function f(){ document.removeEventListener('focusout', f); setTimeout(function(){ if(!editing()) go(); }, 0); });
+    else go();
+    if(had.length && !quiet) push();
+    else if(had.length) send();
+  }
+  async function connect(){
+    try {
+      if(!window.claude || !window.claude.use) return connectApi();
+      var res = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+      var db = res[0], user = res[1];
+      if(!db || !user) return;
+      var uid = await user.id();
+      if(!uid) return;
+      var d = db.doc('data/users/' + uid + '/checklist');
+      var snap = await d.get();
+      var fresh = !(snap.metadata && snap.metadata.fromCache);
+      if(snap.exists){
+        var remote = (snap.data() || {}).items;
+        doc = d; setSync(true);
+        if(remote && typeof remote === 'object') applyRemote(JSON.parse(JSON.stringify(remote)));
+      } else if(fresh){
+        doc = d; setSync(true);
+        if(Object.keys(state).length) push();
+      }
+    } catch(e) {}
+  }
+
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click', function(){
+      filter = b.dataset.f;
+      document.querySelectorAll('.tab').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      render();
+    });
+  });
+  document.getElementById('q').addEventListener('input', function(){ query = this.value; render(); });
+  document.getElementById('expand').addEventListener('click', function(){
+    var anyOpen = !!document.querySelector('.item.open');
+    Object.keys(items).forEach(function(id){ items[id].item.classList.toggle('open', !anyOpen); if(anyOpen) delete openIds[id]; else openIds[id] = 1; });
+    this.textContent = anyOpen ? '모두 펼치기' : '모두 접기';
+    render();
+  });
+  document.getElementById('copy').addEventListener('click', function(){
+    var btn = this, text = document.getElementById('ftc').textContent;
+    var done = function(ok){ btn.textContent = ok ? '복사됨' : '복사 실패, 직접 선택해 주세요'; setTimeout(function(){ btn.textContent = '문구 복사'; }, 1800); };
+    try { navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); }); } catch(e){ done(false); }
+  });
+
+  build(); render(); connect();
+})();
+</script>
+</body>
+</html>

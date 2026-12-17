@@ -6,6 +6,10 @@ const swVersion = (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 10) || Stri
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   env: { NEXT_PUBLIC_SW_VERSION: swVersion },
+  async rewrites() {
+    // 다이렉트 포인트 체크리스트: 앱과 별개인 정적 페이지 한 장
+    return [{ source: "/direct-point", destination: "/direct-point/index.html" }];
+  },
   async headers() {
     return [
       {
