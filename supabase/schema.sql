@@ -225,3 +225,40 @@ create policy "photos: write own folder" on storage.objects for insert
 drop policy if exists "photos: delete own folder" on storage.objects;
 create policy "photos: delete own folder" on storage.objects for delete
   using (bucket_id = 'meal-photos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- ───────────────────────── 다이렉트 포인트 체크리스트 (/direct-point) ─────────────────────────
+-- 앱 계정과 무관한 페이지 한 장의 상태 저장. 링크의 키(#k=...)를 아는 사람만 읽고 쓴다.
+-- 키는 sha256으로만 저장한다. 정책 없이 RLS만 켜서 아래 함수로만 접근하게 한다.
+-- 키 등록(한 번만, SQL Editor에서 직접 실행. 키는 커밋하지 말 것):
+--   insert into direct_point_state (id) values (encode(sha256(convert_to('여기에-긴-키', 'utf8')), 'hex'));
+create table if not exists direct_point_state (
+  id text primary key,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table direct_point_state enable row level security;
+
+create or replace function direct_point_get(k text)
+returns jsonb
+language sql
+security definer
+set search_path = public
+as $$
+  select data from direct_point_state where id = encode(sha256(convert_to(k, 'utf8')), 'hex');
+$$;
+
+create or replace function direct_point_put(k text, d jsonb)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  update direct_point_state set data = d, updated_at = now()
+   where id = encode(sha256(convert_to(k, 'utf8')), 'hex');
+  return found;
+end;
+$$;
+
+grant execute on function direct_point_get(text) to anon, authenticated;
+grant execute on function direct_point_put(text, jsonb) to anon, authenticated;
